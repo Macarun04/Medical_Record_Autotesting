@@ -1,0 +1,27 @@
+﻿diff --git a/tests/e2e/test_doctor_ui.py b/tests/e2e/test_doctor_ui.py
+index 8a0d83a..a95221a 100644
+--- a/tests/e2e/test_doctor_ui.py
++++ b/tests/e2e/test_doctor_ui.py
+@@ -164,4 +164,20 @@ def test_tc_ui_09_doctor_add_record_success(page: Page):
+         expect(timeline_page.record_modal).not_to_be_visible(timeout=15000)
+         first_record = timeline_page.record_cards.first
+         expect(first_record).to_be_visible(timeout=15000)
+-        expect(first_record).to_contain_text(random_trieu_chung)
+\ No newline at end of file
++        expect(first_record).to_contain_text(random_trieu_chung)
++
++@pytest.mark.e2e
++@pytest.mark.happy_path
++@allure.title("TC_UI_11: B├íc s─⌐ tra cß╗⌐u bß╗çnh nh├ón vß╗½a tß║ío mß╗¢i tß╗½ dß╗» liß╗çu ─æß╗Öng")
++def test_tc_ui_11_doctor_search_dynamic_patient(doctor_page: Page, doctor_headers: dict, fake_patient_data: dict):
++    """TC_UI_11: V├¡ dß╗Ñ ─æo chi ph├¡ bß║úo tr├¼ - t├íi sß╗¡ dß╗Ñng fixture v├á SearchPage POM."""
++    import requests
++    res = requests.post("http://localhost:7053/api/v1/patients", json=fake_patient_data, headers=doctor_headers, verify=False)
++    assert res.status_code == 201
++
++    search_page = SearchPage(doctor_page)
++    search_page.search_cccd(fake_patient_data["soCCCD"])
++
++    expect(search_page.patient_card).to_be_visible(timeout=15000)
++    expect(search_page.val_cccd).to_have_text(fake_patient_data["soCCCD"])
++    expect(search_page.val_hoten).to_have_text(fake_patient_data["hoVaTen"])

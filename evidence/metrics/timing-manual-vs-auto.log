@@ -1,0 +1,24 @@
+﻿=== LOG BẤM GIỜ THỰC THI BỘ 50 TEST CASE (40 API + 10 E2E) ===
+Người thực hiện: Nguyễn Thanh Bình
+Phạm vi & Thứ tự: 50 test case cố định theo evidence/trace/scope-freeze.md
+Commit tham chiếu: 68d1316
+Môi trường SUT: .NET Backend (http://localhost:7053) + Web UI (http://localhost:5500) + SQL Server 2022
+
+[A] KIỂM THỬ THỦ CÔNG (MANUAL BASELINE - 3 LẦN ĐO)
+- Lượt 1: 09:36 (576.00 giây) - Đối chiếu endpoint, kiểm tra phản hồi ngoại lệ và dữ liệu seed
+- Lượt 2: 06:48 (408.00 giây) - Thực thi tuần tự trên nền dữ liệu đã đồng bộ
+- Lượt 3: 06:32 (392.00 giây) - Thực thi tuần tự thuần thục, không gián đoạn
+-> Giá trị trung vị (Median Manual): 408.00 giây (06 phút 48 giây)
+-> Giá trị trung bình (Mean Manual): 458.67 giây (07 phút 38.67 giây)
+
+[B] KIỂM THỬ TỰ ĐỘNG (PYTEST + PLAYWRIGHT - 3 LẦN ĐO LIÊN TIẾP)
+Lệnh thực thi: pytest -q
+- Lượt 1: 12.98 giây (50/50 PASSED)
+- Lượt 2: 12.15 giây (50/50 PASSED)
+- Lượt 3: 12.48 giây (50/50 PASSED)
+-> Giá trị trung vị (Median Automation): 12.48 giây
+-> Giá trị trung bình (Mean Automation): 12.54 giây
+
+[C] KẾT QUẢ ĐỐI CHIẾU HIỆU NĂNG (THEO TRUNG VỊ)
+- Rút ngắn thời gian: (408.00 - 12.48) / 408.00 = 96.94%
+- Hệ số tăng tốc: 408.00 / 12.48 = 32.69 lần
