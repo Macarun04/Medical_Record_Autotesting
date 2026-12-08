@@ -390,3 +390,5 @@ pages/timeline_page.py: Đóng gói locator của Màn hình 3 (Timeline bệnh 
 pages/add_record_page.py: Đóng gói locator của Màn hình 4 (Thêm ca khám mới).
 
 Lưu ý: Nếu UI của SUT thay đổi, chỉ cần cập nhật locator trong thư mục pages/, các file kịch bản trong thư mục tests/e2e/ được giữ nguyên.
+
+Tổng hợp bảng số liệu coverage từng Controller (AuthController 91,67%, PatientsController 88,24%, DoctorsController 83,33%, TimelineController 77,78%, Program 87,50%).
