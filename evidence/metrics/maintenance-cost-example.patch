@@ -1,4 +1,4 @@
-﻿diff --git a/tests/e2e/test_doctor_ui.py b/tests/e2e/test_doctor_ui.py
+diff --git a/tests/e2e/test_doctor_ui.py b/tests/e2e/test_doctor_ui.py
 index 8a0d83a..a95221a 100644
 --- a/tests/e2e/test_doctor_ui.py
 +++ b/tests/e2e/test_doctor_ui.py
@@ -12,9 +12,9 @@ index 8a0d83a..a95221a 100644
 +
 +@pytest.mark.e2e
 +@pytest.mark.happy_path
-+@allure.title("TC_UI_11: B├íc s─⌐ tra cß╗⌐u bß╗çnh nh├ón vß╗½a tß║ío mß╗¢i tß╗½ dß╗» liß╗çu ─æß╗Öng")
++@allure.title("TC_UI_11: Bác sĩ tra cứu bệnh nhân vừa tạo mới từ dữ liệu động")
 +def test_tc_ui_11_doctor_search_dynamic_patient(doctor_page: Page, doctor_headers: dict, fake_patient_data: dict):
-+    """TC_UI_11: V├¡ dß╗Ñ ─æo chi ph├¡ bß║úo tr├¼ - t├íi sß╗¡ dß╗Ñng fixture v├á SearchPage POM."""
++    """TC_UI_11: Ví dụ đo chi phí bảo trì - tái sử dụng fixture và SearchPage POM."""
 +    import requests
 +    res = requests.post("http://localhost:7053/api/v1/patients", json=fake_patient_data, headers=doctor_headers, verify=False)
 +    assert res.status_code == 201
