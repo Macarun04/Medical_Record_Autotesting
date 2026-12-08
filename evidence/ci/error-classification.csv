@@ -1,0 +1,4 @@
+hang_muc,ma_test_case,nhom_phan_loai,trang_thai_run10,mo_ta_va_bang_chung_log,cach_xu_ly
+Case PASS dai dien,TC_API4_01,Khong loi (PASS),PASSED,Allure HTML Run #10: du 4 buoc gui POST tao ca kham bang Token Bac si; nhan HTTP 201 va sinh maCaKham (33ms),Giu nguyen
+Case SECURITY dai dien,TC_API4_05,Khong loi (PASS),PASSED,Allure HTML Run #10: dung Token Benh nhan (BN01) goi POST tao ca kham; he thong chan dung HTTP 403 Forbidden (3ms),Giu nguyen
+Case FAIL (Run #3) truoc khi sua,test_api7_01_create_doctor_success (va 30 FAILED + 19 ERROR o run CI dau),Loi moi truong,Da khac phuc (PASSED o Run #10),Log CI giai doan dau ghi nhan hang loat FAILED/ERROR (vi du test_api7_01_create_doctor_success FAILED, test_api2_01_search_valid_cccd ERROR) do SUT/service/du lieu chua san sang tren runner,"Dựng Docker Compose CI, chờ SQL Server/Backend/Frontend healthy, seed DB bằng init-db.sql và cấu hình URL/fixture chuẩn"

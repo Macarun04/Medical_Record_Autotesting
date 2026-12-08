@@ -1,0 +1,2 @@
+run_id,gh_run_number,gh_run_id,commit_sha,total_cases,api_cases,e2e_cases,passed,failed,skipped,pytest_duration_sec,job_duration_label,python_version,playwright_version,browser_version,environment,status
+1,10,45748025061,8de8138cd1bbdac7942b1104f461c569a21e7099,50,40,10,50,0,0,9.78,1m 38s,3.12.16,1.49.0,Chromium 131.0.6778.33,GitHub Actions ubuntu-26.04,PASS
