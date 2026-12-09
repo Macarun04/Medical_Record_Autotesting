@@ -68,6 +68,9 @@ IF NOT EXISTS (SELECT 1 FROM Doctors WHERE maBacSi = 'BS_01')
 IF NOT EXISTS (SELECT 1 FROM Doctors WHERE maBacSi = 'BS_02')
     INSERT INTO Doctors (maBacSi, tenBacSi, chuyenKhoa) VALUES ('BS_02', N'Trần Đăng Khoa', N'Nhi khoa');
 
+IF NOT EXISTS (SELECT 1 FROM Doctors WHERE maBacSi = 'BS_03')
+    INSERT INTO Doctors (maBacSi, tenBacSi, chuyenKhoa) VALUES ('BS_03', N'Lê Minh Tâm', N'Nội khoa');
+
 -- 2. Seed Patients
 IF NOT EXISTS (SELECT 1 FROM Patients WHERE maBenhNhan = 'BN_01')
     INSERT INTO Patients (maBenhNhan, soCCCD, hoVaTen, ngaySinh, gioiTinh, sdt, diaChi)
