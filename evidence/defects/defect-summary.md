@@ -21,3 +21,10 @@
 | **D10** | UI Flow | `sut/SUT_FrontEnd/login.html` | `TC_UI_04` | `test_tc_ui_04_login_empty_fields[chromium]` | **YES** | `evidence/defects/patches/D10.patch` | `evidence/defects/logs/D10.log` |
 | **D11** | UI Flow | `sut/SUT_FrontEnd/search.html` | `TC_UI_05` | `test_tc_ui_05_doctor_search_patient_success[chromium]; test_tc_ui_07_doctor_view_timeline[chromium]; test_tc_ui_08_doctor_add_record_missing_fields[chromium]; test_tc_ui_09_doctor_add_record_success[chromium]` | **YES** | `evidence/defects/patches/D11.patch` | `evidence/defects/logs/D11.log` |
 | **D12** | UI Flow | `sut/SUT_FrontEnd/timeline.html` | `TC_UI_09` | `test_tc_ui_09_doctor_add_record_success[chromium]` | **YES** | `evidence/defects/patches/D12.patch` | `evidence/defects/logs/D12.log` |
+
+## Bo sung Doi chieu Qua trinh Gia co Assertion (Vong 1 vs. Vong 2)
+
+| Vong thuc nghiem | So defect phat hien | Ty le phat hien (DDR) | Danh sach defect bi sot | Nguyen nhan & Bien phap khac phuc |
+| :--- | :---: | :---: | :--- | :--- |
+| **Vong 1 (Baseline)** | `9 / 12` | **`75.00%`** | `D06`, `D08`, `D09` (3 ca) | `D08`: Thieu `assert len(data) > 0` khi loc tra ve `[]`; `D09`: Thieu kiem tra truong `chanDoan` trong tung item cua `records`; `D06`: Bo qua chua tron khoi kiem tra Bearer token. |
+| **Vong 2 (Sau gia co)** | `12 / 12` | **`100.00%`** | Khong co (`0` ca) | Bo sung assertion kiem tra do dai danh sach va schema bat buoc trong `test_doctor_list_api.py` va `test_timeline_api.py`, bat tron ven `12/12` defect. |
