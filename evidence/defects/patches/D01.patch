@@ -1,0 +1,14 @@
+diff --git a/sut/DATN_TestSUT/Controllers/TimelineController.cs b/sut/DATN_TestSUT/Controllers/TimelineController.cs
+index b4210c6..e905a17 100644
+--- a/sut/DATN_TestSUT/Controllers/TimelineController.cs
++++ b/sut/DATN_TestSUT/Controllers/TimelineController.cs
+@@ -94,8 +94,7 @@ namespace DATN_TestSUT.Controllers
+ 
+             // 3. Validate dữ liệu đầu vào (Chặn lỗi 400 - TC_API4_missing_required_fields)
+             if (request == null ||
+-                string.IsNullOrWhiteSpace(request.MaBenhNhan) ||
+-                string.IsNullOrWhiteSpace(request.ChanDoan)) // Đã thêm chặn lỗi trống Chẩn đoán
++                string.IsNullOrWhiteSpace(request.MaBenhNhan)) // [DEFECT D01] Bo kiem tra thieu ChanDoan
+             {
+                 return BadRequest(new { message = "Thông tin ca khám không hợp lệ. Mã bệnh nhân và Chẩn đoán là bắt buộc!" });
+             }

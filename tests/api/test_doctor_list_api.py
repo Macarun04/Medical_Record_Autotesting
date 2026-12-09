@@ -44,6 +44,7 @@ class TestDoctorListAPI:
         with allure.step("Bước 3: Xác minh toàn bộ bác sĩ trả về đều thuộc Nội khoa"):
             data = response.json()
             assert isinstance(data, list)
+            assert len(data) > 0, "Danh sách bác sĩ Nội khoa không được rỗng"
             for doctor in data:
                 assert doctor["chuyenKhoa"] == "Nội khoa", "Tất cả bác sĩ trả về phải thuộc khoa Nội khoa"
 
@@ -79,6 +80,7 @@ class TestDoctorListAPI:
         with allure.step("Bước 3: Xác minh server tự decode URL và trả về đúng dữ liệu Nội khoa"):
             data = response.json()
             assert isinstance(data, list)
+            assert len(data) > 0, "Danh sách bác sĩ Nội khoa (URL encoded) không được rỗng"
             for doctor in data:
                 assert doctor["chuyenKhoa"] == "Nội khoa"
 

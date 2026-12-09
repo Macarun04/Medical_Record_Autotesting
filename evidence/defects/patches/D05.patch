@@ -1,0 +1,13 @@
+diff --git a/sut/DATN_TestSUT/Controllers/PatientsController.cs b/sut/DATN_TestSUT/Controllers/PatientsController.cs
+index 6d2cd0f..d50f760 100644
+--- a/sut/DATN_TestSUT/Controllers/PatientsController.cs
++++ b/sut/DATN_TestSUT/Controllers/PatientsController.cs
+@@ -123,7 +123,7 @@ namespace DATN_TestSUT.Controllers
+ 
+             // 2. Phân quyền RBAC (đáp ứng TC_API8_04_get_patients_wrong_role)
+             // Nếu dùng Token của Bệnh nhân thì không được phép xem danh sách toàn viện -> Trả về 403 Forbidden
+-            if (token.Contains("Patient_"))
++            if (false && token.Contains("Patient_")) // [DEFECT D05]
+             {
+                 return StatusCode(403, new { message = "Bạn không có quyền xem danh sách bệnh nhân toàn viện" });
+             }

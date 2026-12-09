@@ -1,0 +1,13 @@
+diff --git a/sut/DATN_TestSUT/Controllers/TimelineController.cs b/sut/DATN_TestSUT/Controllers/TimelineController.cs
+index b4210c6..967f679 100644
+--- a/sut/DATN_TestSUT/Controllers/TimelineController.cs
++++ b/sut/DATN_TestSUT/Controllers/TimelineController.cs
+@@ -87,7 +87,7 @@ namespace DATN_TestSUT.Controllers
+             // 2. Kiểm tra quyền Bác sĩ (Chặn lỗi 403 - TC_API4_05_create_record_wrong_role)
+             var token = Request.Headers["Authorization"].ToString();
+             // Chuyển token về chữ thường (ToLower) để bắt chính xác chữ 'patient' gửi từ PyTest
+-            if (token.ToLower().Contains("patient") || token.Contains("BN_"))
++            if (false && (token.ToLower().Contains("patient") || token.Contains("BN_"))) // [DEFECT D04]
+             {
+                 return StatusCode(403, new { message = "Chỉ bác sĩ mới được tạo ca khám" });
+             }

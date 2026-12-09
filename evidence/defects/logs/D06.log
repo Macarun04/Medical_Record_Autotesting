@@ -1,0 +1,77 @@
+=== DEFECT EXPERIMENT LOG: D06 (RBAC) ===
+Target File: sut/DATN_TestSUT/Controllers/DoctorsController.cs
+Description: Bo qua kiem tra Authorization header o GET /api/v1/doctors, cho phep truy cap khong can Token.
+Expected Catching Test Cases: TC_API6_05
+Duration: 18.05s | Exit Code: 1
+============================================================
+
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-8.1.1, pluggy-1.7.0 -- D:\\\u0110ATN_Autotesting\\Medical_Record_Autotesting\\venv\\Scripts\\python.exe
+cachedir: .pytest_cache
+rootdir: D:\\\u0110ATN_Autotesting\\Medical_Record_Autotesting
+configfile: pytest.ini
+plugins: allure-pytest-2.13.5, Faker-24.4.0, base-url-2.1.0, playwright-0.4.4
+collecting ... collected 50 items
+
+tests/api/test_add_doctor_api.py::TestAddDoctorAPI::test_api7_01_create_doctor_success PASSED
+tests/api/test_add_doctor_api.py::TestAddDoctorAPI::test_api7_02_create_doctor_duplicate PASSED
+tests/api/test_add_doctor_api.py::TestAddDoctorAPI::test_api7_03_create_doctor_missing_req PASSED
+tests/api/test_add_doctor_api.py::TestAddDoctorAPI::test_api7_04_create_doctor_wrong_role PASSED
+tests/api/test_add_doctor_api.py::TestAddDoctorAPI::test_api7_05_create_doctor_no_auth PASSED
+tests/api/test_add_patient_api.py::TestAddPatientAPI::test_api5_01_create_patient_success PASSED
+tests/api/test_add_patient_api.py::TestAddPatientAPI::test_api5_02_create_patient_duplicate PASSED
+tests/api/test_add_patient_api.py::TestAddPatientAPI::test_api5_03_create_patient_missing_req PASSED
+tests/api/test_add_patient_api.py::TestAddPatientAPI::test_api5_04_create_patient_min_data PASSED
+tests/api/test_add_patient_api.py::TestAddPatientAPI::test_api5_05_create_patient_bad_date PASSED
+tests/api/test_add_record_api.py::TestAddRecordAPI::test_api4_01_create_record_success PASSED
+tests/api/test_add_record_api.py::TestAddRecordAPI::test_api4_02_create_record_opt_field PASSED
+tests/api/test_add_record_api.py::TestAddRecordAPI::test_api4_03_create_record_missing PASSED
+tests/api/test_add_record_api.py::TestAddRecordAPI::test_api4_04_create_record_max_len PASSED
+tests/api/test_add_record_api.py::TestAddRecordAPI::test_api4_05_create_record_wrong_role PASSED
+tests/api/test_auth_api.py::TestAuthAPI::test_api1_01_login_doctor_success PASSED
+tests/api/test_auth_api.py::TestAuthAPI::test_api1_02_login_patient_success PASSED
+tests/api/test_auth_api.py::TestAuthAPI::test_api1_03_login_wrong_password PASSED
+tests/api/test_auth_api.py::TestAuthAPI::test_api1_04_login_empty_data PASSED
+tests/api/test_auth_api.py::TestAuthAPI::test_api1_05_login_invalid_format PASSED
+tests/api/test_doctor_list_api.py::TestDoctorListAPI::test_api6_01_doctors_get_all PASSED
+tests/api/test_doctor_list_api.py::TestDoctorListAPI::test_api6_02_doctors_filter_exist PASSED
+tests/api/test_doctor_list_api.py::TestDoctorListAPI::test_api6_03_doctors_filter_empty PASSED
+tests/api/test_doctor_list_api.py::TestDoctorListAPI::test_api6_04_doctors_encoding PASSED
+tests/api/test_doctor_list_api.py::TestDoctorListAPI::test_api6_05_doctors_no_auth FAILED
+tests/api/test_patient_list_api.py::TestPatientListAPI::test_api8_01_get_patients_success PASSED
+tests/api/test_patient_list_api.py::TestPatientListAPI::test_api8_02_get_patients_empty PASSED
+tests/api/test_patient_list_api.py::TestPatientListAPI::test_api8_03_get_patients_invalid_param PASSED
+tests/api/test_patient_list_api.py::TestPatientListAPI::test_api8_04_get_patients_wrong_role PASSED
+tests/api/test_patient_list_api.py::TestPatientListAPI::test_api8_05_get_patients_no_auth PASSED
+tests/api/test_search_api.py::TestSearchAPI::test_api2_01_search_valid_cccd PASSED
+tests/api/test_search_api.py::TestSearchAPI::test_api2_02_search_not_found PASSED
+tests/api/test_search_api.py::TestSearchAPI::test_api2_03_search_invalid_length PASSED
+tests/api/test_search_api.py::TestSearchAPI::test_api2_04_search_special_chars PASSED
+tests/api/test_search_api.py::TestSearchAPI::test_api2_05_search_missing_param PASSED
+tests/api/test_timeline_api.py::TestTimelineAPI::test_api3_01_timeline_has_data PASSED
+tests/api/test_timeline_api.py::TestTimelineAPI::test_api3_02_timeline_empty PASSED
+tests/api/test_timeline_api.py::TestTimelineAPI::test_api3_03_timeline_not_found PASSED
+tests/api/test_timeline_api.py::TestTimelineAPI::test_api3_04_timeline_no_auth PASSED
+tests/api/test_timeline_api.py::TestTimelineAPI::test_api3_05_timeline_sqli PASSED
+tests/e2e/test_doctor_ui.py::test_tc_ui_05_doctor_search_patient_success[chromium] PASSED
+tests/e2e/test_doctor_ui.py::test_tc_ui_06_doctor_search_not_found[chromium] PASSED
+tests/e2e/test_doctor_ui.py::test_tc_ui_07_doctor_view_timeline[chromium] PASSED
+tests/e2e/test_doctor_ui.py::test_tc_ui_08_doctor_add_record_missing_fields[chromium] PASSED
+tests/e2e/test_doctor_ui.py::test_tc_ui_09_doctor_add_record_success[chromium] PASSED
+tests/e2e/test_login_ui.py::TestLoginUI::test_tc_ui_01_login_doctor_success[chromium] PASSED
+tests/e2e/test_login_ui.py::TestLoginUI::test_tc_ui_02_login_patient_success[chromium] PASSED
+tests/e2e/test_login_ui.py::TestLoginUI::test_tc_ui_03_login_wrong_password[chromium] PASSED
+tests/e2e/test_login_ui.py::TestLoginUI::test_tc_ui_04_login_empty_fields[chromium] PASSED
+tests/e2e/test_patient_ui.py::TestPatientUI::test_tc_ui_10_patient_view_own_timeline[chromium] PASSED
+
+================================== FAILURES ===================================
+_______________ TestDoctorListAPI.test_api6_05_doctors_no_auth ________________
+tests\api\test_doctor_list_api.py:98: in test_api6_05_doctors_no_auth
+    assert response.status_code == 401, f"Expected 401 Unauthorized, got {response.status_code}"
+E   AssertionError: Expected 401 Unauthorized, got 200
+E   assert 200 == 401
+E    +  where 200 = <Response [200]>.status_code
+=========================== short test summary info ===========================
+FAILED tests/api/test_doctor_list_api.py::TestDoctorListAPI::test_api6_05_doctors_no_auth
+======================== 1 failed, 49 passed in 16.27s ========================
+

@@ -29,6 +29,10 @@ class TestTimelineAPI:
             assert "patient" in data, "Response thiếu thông tin patient"
             assert "records" in data, "Response thiếu danh sách records"
             assert isinstance(data["records"], list), "records phải là một mảng (list)"
+            assert len(data["records"]) > 0, "Bệnh nhân BN_01 phải có ít nhất 1 ca khám"
+            for rec in data["records"]:
+                for field in ("maCaKham", "ngayKham", "trieuChung", "chanDoan"):
+                    assert field in rec, f"Bản ghi ca khám thiếu trường bắt buộc: {field}"
 
     @allure.story("Xem Lịch sử khám (GET)")
     @allure.title("TC_API3_02: Lấy timeline của bệnh nhân mới tạo (chưa từng khám)")

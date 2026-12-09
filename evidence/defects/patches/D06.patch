@@ -1,0 +1,24 @@
+diff --git a/sut/DATN_TestSUT/Controllers/DoctorsController.cs b/sut/DATN_TestSUT/Controllers/DoctorsController.cs
+index 3e05ffd..5624db1 100644
+--- a/sut/DATN_TestSUT/Controllers/DoctorsController.cs
++++ b/sut/DATN_TestSUT/Controllers/DoctorsController.cs
+@@ -20,17 +20,12 @@ namespace DATN_TestSUT.Controllers
+         public IActionResult GetDoctors([FromQuery] string? chuyenKhoa)
+         {
+             // 1. Kiểm tra Token xác thực (đáp ứng chuẩn xác TC_API6_05_Doctors_NoAuth)
+-            if (!Request.Headers.ContainsKey("Authorization"))
++            // [DEFECT D06] Bo qua toan bo kiem tra Authorization header va Bearer token
++            if (false)
+             {
+                 return Unauthorized(new { message = "Bạn chưa đăng nhập hoặc thiếu Token xác thực" });
+             }
+ 
+-            var token = Request.Headers["Authorization"].ToString();
+-            if (string.IsNullOrWhiteSpace(token) || !token.StartsWith("Bearer "))
+-            {
+-                return Unauthorized(new { message = "Định dạng Token không hợp lệ" });
+-            }
+-
+             // 2. Truy vấn trực tiếp từ bảng Doctors (khớp với schema SQL bạn cung cấp)
+             var query = _context.Doctors.AsQueryable();
+ 

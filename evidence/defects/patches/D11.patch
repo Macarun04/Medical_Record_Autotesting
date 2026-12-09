@@ -1,0 +1,13 @@
+diff --git a/sut/SUT_FrontEnd/search.html b/sut/SUT_FrontEnd/search.html
+index aa2ad4a..98302a2 100644
+--- a/sut/SUT_FrontEnd/search.html
++++ b/sut/SUT_FrontEnd/search.html
+@@ -187,7 +187,7 @@
+                     currentMaBenhNhan = data.maBenhNhan;
+ 
+                     // Hiển thị Card thông tin
+-                    document.getElementById('patientCard').style.display = 'block';
++                    // [DEFECT D11] document.getElementById('patientCard').style.display = 'block';
+                 } else if (response.status === 404) {
+                     errorDiv.innerText = "Không tìm thấy hồ sơ bệnh nhân với số CCCD này!";
+                     errorDiv.style.display = 'block';

@@ -1,0 +1,13 @@
+diff --git a/sut/DATN_TestSUT/Controllers/DoctorsController.cs b/sut/DATN_TestSUT/Controllers/DoctorsController.cs
+index 3e05ffd..da18d0e 100644
+--- a/sut/DATN_TestSUT/Controllers/DoctorsController.cs
++++ b/sut/DATN_TestSUT/Controllers/DoctorsController.cs
+@@ -38,7 +38,7 @@ namespace DATN_TestSUT.Controllers
+             if (!string.IsNullOrWhiteSpace(chuyenKhoa))
+             {
+                 // Dùng thông so sánh không phân biệt hoa thường để hỗ trợ tốt URL Encoding
+-                query = query.Where(d => d.ChuyenKhoa != null && d.ChuyenKhoa.ToLower() == chuyenKhoa.ToLower());
++                query = query.Where(d => d.ChuyenKhoa != null && d.ChuyenKhoa.ToLower() == chuyenKhoa.Replace("ộ", "o").ToLower()); // [DEFECT D08]
+             }
+ 
+             // 4. Map dữ liệu trả về JSON khớp đúng với định dạng yêu cầu của test case

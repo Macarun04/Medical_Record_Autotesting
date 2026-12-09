@@ -1,0 +1,13 @@
+diff --git a/sut/SUT_FrontEnd/timeline.html b/sut/SUT_FrontEnd/timeline.html
+index 3c9ce64..3944e83 100644
+--- a/sut/SUT_FrontEnd/timeline.html
++++ b/sut/SUT_FrontEnd/timeline.html
+@@ -234,7 +234,7 @@
+                 if (response.status === 201) {
+                     alert('Thêm ca khám thành công!');
+                     closeModal();
+-                    fetchTimeline(); 
++                    // [DEFECT D12] fetchTimeline(); 
+                 } else {
+                     const errData = await response.json();
+                     alert('Lỗi: ' + (errData.message || 'Không thể tạo ca khám'));

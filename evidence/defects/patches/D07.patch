@@ -1,0 +1,13 @@
+diff --git a/sut/DATN_TestSUT/Controllers/AuthController.cs b/sut/DATN_TestSUT/Controllers/AuthController.cs
+index a371ee3..10ad3bc 100644
+--- a/sut/DATN_TestSUT/Controllers/AuthController.cs
++++ b/sut/DATN_TestSUT/Controllers/AuthController.cs
+@@ -34,7 +34,7 @@ namespace DATN_TestSUT.Controllers
+             // Xử lý TC_API1_03: Trả về 401 nếu sai tài khoản/mật khẩu
+             if (user == null)
+             {
+-                return Unauthorized(new { message = "Sai tài khoản hoặc mật khẩu" });
++                return Ok(new { message = "Sai tài khoản hoặc mật khẩu" }); // [DEFECT D07]
+             }
+ 
+             // Xử lý TC_API1_01 & TC_API1_02: Trả về 200 OK kèm thông tin phân quyền

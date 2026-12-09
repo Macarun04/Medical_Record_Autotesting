@@ -1,0 +1,13 @@
+diff --git a/sut/DATN_TestSUT/Controllers/TimelineController.cs b/sut/DATN_TestSUT/Controllers/TimelineController.cs
+index b4210c6..20b9c4f 100644
+--- a/sut/DATN_TestSUT/Controllers/TimelineController.cs
++++ b/sut/DATN_TestSUT/Controllers/TimelineController.cs
+@@ -101,7 +101,7 @@ namespace DATN_TestSUT.Controllers
+             }
+ 
+             // THÊM ĐOẠN NÀY ĐỂ BẮT LỖI VƯỢT QUÁ 2000 KÝ TỰ:
+-            if (!string.IsNullOrEmpty(request.TrieuChung) && request.TrieuChung.Length > 2000)
++            if (false && !string.IsNullOrEmpty(request.TrieuChung) && request.TrieuChung.Length > 2000) // [DEFECT D02]
+             {
+                 return BadRequest(new { message = "Triệu chứng không được vượt quá 2000 ký tự." });
+             }

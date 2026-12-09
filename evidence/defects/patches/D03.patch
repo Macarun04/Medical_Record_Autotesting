@@ -1,0 +1,13 @@
+diff --git a/sut/DATN_TestSUT/Controllers/PatientsController.cs b/sut/DATN_TestSUT/Controllers/PatientsController.cs
+index 6d2cd0f..2467701 100644
+--- a/sut/DATN_TestSUT/Controllers/PatientsController.cs
++++ b/sut/DATN_TestSUT/Controllers/PatientsController.cs
+@@ -73,7 +73,7 @@ namespace DATN_TestSUT.Controllers
+             }
+ 
+             // Bắt lỗi 409: Trùng lặp số CCCD
+-            bool isExist = _context.Patients.Any(p => p.SoCCCD == request.SoCCCD);
++            bool isExist = false; // [DEFECT D03] Bo kiem tra trung CCCD
+             if (isExist)
+             {
+                 return StatusCode(409, new { message = "Số CCCD đã tồn tại trong hệ thống." });

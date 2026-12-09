@@ -1,0 +1,13 @@
+diff --git a/sut/DATN_TestSUT/Controllers/TimelineController.cs b/sut/DATN_TestSUT/Controllers/TimelineController.cs
+index b4210c6..0d6a8fd 100644
+--- a/sut/DATN_TestSUT/Controllers/TimelineController.cs
++++ b/sut/DATN_TestSUT/Controllers/TimelineController.cs
+@@ -46,7 +46,7 @@ namespace DATN_TestSUT.Controllers
+                         maBacSi = m.MaBacSi ?? "",
+                         chuyenKhoa = m.ChuyenKhoa ?? "",
+                         trieuChung = m.TrieuChung ?? "",
+-                        chanDoan = m.ChanDoan ?? "",
++                        // [DEFECT D09] Bo truong chanDoan khoi schema response
+                         ghiChuDonThuoc = m.GhiChuDonThuoc ?? ""
+                     })
+                     .ToList();
