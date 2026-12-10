@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D05 (RBAC) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D05 (RBAC) ===
 Target File: sut/DATN_TestSUT/Controllers/PatientsController.cs
-Description: Bo chan phan quyen RBAC o GET /api/v1/patients, lam ro ri danh sach benh nhan cho tai khoan Benh nhan.
-Expected Catching Test Cases: TC_API8_04
-Duration: 16.04s | Exit Code: 1
+Description: Noi long phan quyen RBAC o GET /api/v1/patients, lam ro ri danh sach benh nhan toan vien cho JWT Benh nhan.
+Baseline Status (Before Tightening Assertions): CAUGHT
+Catching Assertion: tests/api/test_patient_list_api.py::test_api8_04_get_patients_wrong_role & tests/regression/test_rbac_jwt_regression.py::test_reg_rbac_03_patients_list_role_enforcement -> assert status_code == 403
+Expected Catching Test Cases: TC_API8_04, TC_REG_RBAC_03
+Duration: 14.2s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -66,12 +68,12 @@ tests/e2e/test_patient_ui.py::TestPatientUI::test_tc_ui_10_patient_view_own_time
 
 ================================== FAILURES ===================================
 ___________ TestPatientListAPI.test_api8_04_get_patients_wrong_role ___________
-tests\api\test_patient_list_api.py:71: in test_api8_04_get_patients_wrong_role
+tests\api\test_patient_list_api.py:70: in test_api8_04_get_patients_wrong_role
     assert response.status_code == 403, f"Expected 403 Forbidden, got {response.status_code}"
 E   AssertionError: Expected 403 Forbidden, got 200
 E   assert 200 == 403
 E    +  where 200 = <Response [200]>.status_code
 =========================== short test summary info ===========================
 FAILED tests/api/test_patient_list_api.py::TestPatientListAPI::test_api8_04_get_patients_wrong_role
-======================== 1 failed, 49 passed in 14.67s ========================
+======================== 1 failed, 49 passed in 13.06s ========================
 

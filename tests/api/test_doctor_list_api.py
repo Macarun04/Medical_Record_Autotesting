@@ -4,7 +4,7 @@ import allure
 import json
 
 BASE_URL = "https://localhost:7053/api/v1/doctors"
-HEADERS_VALID = {"Authorization": "Bearer BearerToken_Doctor_Valid"}
+# Sử dụng doctor_headers từ conftest.py (JWT thật)
 
 @allure.epic("API Testing - Medical Record System")
 @allure.feature("API Bác Sĩ (Doctors)")
@@ -15,9 +15,9 @@ class TestDoctorListAPI:
     @pytest.mark.api
     @pytest.mark.smoke
     @pytest.mark.happy_path
-    def test_api6_01_doctors_get_all(self):
+    def test_api6_01_doctors_get_all(self, doctor_headers):
         with allure.step("Bước 1: Gửi request GET tới server"):
-            response = requests.get(BASE_URL, headers=HEADERS_VALID, verify=False)
+            response = requests.get(BASE_URL, headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -33,9 +33,9 @@ class TestDoctorListAPI:
     @allure.title("TC_API6_02_Doctors_FilterExist: Lọc theo chuyên khoa đang có dữ liệu (Nội khoa)")
     @pytest.mark.api
     @pytest.mark.happy_path
-    def test_api6_02_doctors_filter_exist(self):
+    def test_api6_02_doctors_filter_exist(self, doctor_headers):
         with allure.step("Bước 1: Gửi request GET kèm query param ?chuyenKhoa=Nội khoa"):
-            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nội khoa", headers=HEADERS_VALID, verify=False)
+            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nội khoa", headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -52,9 +52,9 @@ class TestDoctorListAPI:
     @allure.title("TC_API6_03_Doctors_FilterEmpty: Lọc theo khoa chưa có người (Nha khoa)")
     @pytest.mark.api
     @pytest.mark.boundary
-    def test_api6_03_doctors_filter_empty(self):
+    def test_api6_03_doctors_filter_empty(self, doctor_headers):
         with allure.step("Bước 1: Gửi request GET kèm query param chuyên khoa lạ (?chuyenKhoa=Nha khoa)"):
-            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nha khoa", headers=HEADERS_VALID, verify=False)
+            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nha khoa", headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -69,9 +69,9 @@ class TestDoctorListAPI:
     @allure.title("TC_API6_04_Doctors_Encoding: Truyền ký tự mã hóa URL/UTF-8 (?chuyenKhoa=Nội%20khoa)")
     @pytest.mark.api
     @pytest.mark.boundary
-    def test_api6_04_doctors_encoding(self):
+    def test_api6_04_doctors_encoding(self, doctor_headers):
         with allure.step("Bước 1: Gửi request GET với query param chứa khoảng trắng đã encode URL"):
-            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nội%20khoa", headers=HEADERS_VALID, verify=False)
+            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nội%20khoa", headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)

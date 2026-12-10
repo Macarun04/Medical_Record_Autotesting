@@ -1,15 +1,21 @@
+using System.Security.Claims;
+using System.Text;
 using DATN_TestSUT.Models.Data;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Đăng ký DbContext
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// 2. Đăng ký Authentication (Bắt buộc để chạy được [Authorize] và không lỗi 500)
+var jwtKey = builder.Configuration["Jwt:Key"]
+    ?? Environment.GetEnvironmentVariable("JWT_SECRET_KEY")
+    ?? "MedicalRecordSystem_IsolatedTestSigningKey_2026!";
+var jwtIssuer = builder.Configuration["Jwt:Issuer"] ?? "MedicalRecordSystem.Auth";
+var jwtAudience = builder.Configuration["Jwt:Audience"] ?? "MedicalRecordSystem.Client";
+
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -17,38 +23,27 @@ builder.Services.AddAuthentication(options =>
 })
 .AddJwtBearer(options =>
 {
-    // Thêm dòng này để nới lỏng chính sách cho môi trường dev
     options.RequireHttpsMetadata = false;
-
     options.TokenValidationParameters = new TokenValidationParameters
     {
-        ValidateIssuer = false,
-        ValidateAudience = false,
-        ValidateLifetime = false,
-        ValidateIssuerSigningKey = false,
-        RequireSignedTokens = false, // Cho phép token không cần chữ ký hợp lệ
-        SignatureValidator = delegate (string token, TokenValidationParameters parameters)
-        {
-            try
-            {
-                // Thử đọc token hiện tại
-                return new System.IdentityModel.Tokens.Jwt.JwtSecurityToken(token);
-            }
-            catch
-            {
-                // NẾU TOKEN LỖI/GIẢ (như MockTokenForTesting): 
-                // Tự động tạo một token rỗng hợp lệ để lách luật và vượt qua xác thực
-                return new System.IdentityModel.Tokens.Jwt.JwtSecurityToken();
-            }
-        }
+        ValidateIssuer = true,
+        ValidIssuer = jwtIssuer,
+        ValidateAudience = true,
+        ValidAudience = jwtAudience,
+        ValidateLifetime = true,
+        ClockSkew = TimeSpan.Zero,
+        ValidateIssuerSigningKey = true,
+        RequireSignedTokens = true,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
+        RoleClaimType = ClaimTypes.Role
     };
 });
 
+builder.Services.AddAuthorization();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// 3. Cấu hình CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll",
@@ -64,15 +59,8 @@ if (!app.Environment.IsEnvironment("Docker"))
     app.UseHttpsRedirection();
 }
 
-
-
-// 1. PHẢI BẬT CORS ĐẦU TIÊN (Trước Authentication và Authorization)
 app.UseCors("AllowAll");
-
-// 2. Sau đó mới đến Authentication và Authorization
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapControllers();
-
 app.Run();

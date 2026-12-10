@@ -5,9 +5,7 @@ import json
 
 BASE_URL = "https://localhost:7053/api/v1/records"
 
-# Token giả lập phục vụ cho các test case phân quyền
-HEADERS_DOCTOR = {"Authorization": "Bearer BearerToken_Doctor_Valid"}
-HEADERS_PATIENT = {"Authorization": "Bearer BearerToken_Patient_BN01"}
+# Sử dụng doctor_headers, patient_headers từ conftest.py (JWT thật ký số HMAC-SHA256)
 
 
 @allure.epic("API Testing - Medical Record System")
@@ -19,7 +17,7 @@ class TestAddRecordAPI:
     @pytest.mark.api
     @pytest.mark.smoke
     @pytest.mark.happy_path
-    def test_api4_01_create_record_success(self):
+    def test_api4_01_create_record_success(self, doctor_headers):
         payload = {
             "maBenhNhan": "BN_01",
             "maBacSi": "BS_01",
@@ -32,7 +30,7 @@ class TestAddRecordAPI:
             allure.attach(json.dumps(payload, ensure_ascii=False, indent=2), name="Request Payload", attachment_type=allure.attachment_type.JSON)
             
         with allure.step("Bước 2: Gửi request POST tới server bằng Token Bác sĩ"):
-            response = requests.post(BASE_URL, json=payload, headers=HEADERS_DOCTOR, verify=False)
+            response = requests.post(BASE_URL, json=payload, headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 3: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -46,7 +44,7 @@ class TestAddRecordAPI:
     @allure.title("TC_API4_02: Tạo ca khám thiếu trường tùy chọn (ghiChuDonThuoc để trống/null)")
     @pytest.mark.api
     @pytest.mark.boundary
-    def test_api4_02_create_record_opt_field(self):
+    def test_api4_02_create_record_opt_field(self, doctor_headers):
         payload = {
             "maBenhNhan": "BN_01",
             "maBacSi": "BS_01",
@@ -59,7 +57,7 @@ class TestAddRecordAPI:
             allure.attach(json.dumps(payload, ensure_ascii=False, indent=2), name="Request Payload", attachment_type=allure.attachment_type.JSON)
             
         with allure.step("Bước 2: Gửi request POST tới server"):
-            response = requests.post(BASE_URL, json=payload, headers=HEADERS_DOCTOR, verify=False)
+            response = requests.post(BASE_URL, json=payload, headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 3: Kiểm tra HTTP Status Code vẫn phải là 201 Created (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -69,7 +67,7 @@ class TestAddRecordAPI:
     @allure.title("TC_API4_03: Bỏ trống các trường bắt buộc (để trống chanDoan)")
     @pytest.mark.api
     @pytest.mark.error_path
-    def test_api4_03_create_record_missing(self):
+    def test_api4_03_create_record_missing(self, doctor_headers):
         payload = {
             "maBenhNhan": "BN_01",
             "maBacSi": "BS_01",
@@ -81,7 +79,7 @@ class TestAddRecordAPI:
             allure.attach(json.dumps(payload, ensure_ascii=False, indent=2), name="Request Payload", attachment_type=allure.attachment_type.JSON)
             
         with allure.step("Bước 2: Gửi request POST tới server"):
-            response = requests.post(BASE_URL, json=payload, headers=HEADERS_DOCTOR, verify=False)
+            response = requests.post(BASE_URL, json=payload, headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 3: Kiểm tra API bắt được lỗi 400 Bad Request (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -91,7 +89,7 @@ class TestAddRecordAPI:
     @allure.title("TC_API4_04: Vượt giới hạn ký tự DB (Trường trieuChung dài 2001 ký tự)")
     @pytest.mark.api
     @pytest.mark.boundary
-    def test_api4_04_create_record_max_len(self):
+    def test_api4_04_create_record_max_len(self, doctor_headers):
         payload = {
             "maBenhNhan": "BN_01",
             "maBacSi": "BS_01",
@@ -106,7 +104,7 @@ class TestAddRecordAPI:
             allure.attach(json.dumps(snippet, ensure_ascii=False, indent=2), name="Request Payload (Snippet)", attachment_type=allure.attachment_type.JSON)
             
         with allure.step("Bước 2: Gửi request POST tới server"):
-            response = requests.post(BASE_URL, json=payload, headers=HEADERS_DOCTOR, verify=False)
+            response = requests.post(BASE_URL, json=payload, headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 3: Kiểm tra C# chặn lại và báo lỗi 400 Bad Request (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -117,7 +115,7 @@ class TestAddRecordAPI:
     @pytest.mark.api
     @pytest.mark.error_path
     @pytest.mark.security
-    def test_api4_05_create_record_wrong_role(self):
+    def test_api4_05_create_record_wrong_role(self, patient_headers):
         payload = {
             "maBenhNhan": "BN_01",
             "maBacSi": "BS_01",
@@ -129,7 +127,7 @@ class TestAddRecordAPI:
             allure.attach(json.dumps(payload, ensure_ascii=False, indent=2), name="Request Payload", attachment_type=allure.attachment_type.JSON)
             
         with allure.step("Bước 2: Gửi request POST tới server bằng quyền Bệnh nhân"):
-            response = requests.post(BASE_URL, json=payload, headers=HEADERS_PATIENT, verify=False)
+            response = requests.post(BASE_URL, json=payload, headers=patient_headers, verify=False)
         
         with allure.step(f"Bước 3: Kiểm tra hệ thống chặn lỗi 403 Forbidden (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)

@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D12 (UI Flow) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D12 (UI Flow) ===
 Target File: sut/SUT_FrontEnd/timeline.html
 Description: Bo loi goi fetchTimeline() sau khi them ca kham moi thanh cong (201) tren timeline.html, khong cap nhat ngay giao dien.
+Baseline Status (Before Tightening Assertions): CAUGHT
+Catching Assertion: tests/e2e/test_doctor_ui.py::test_tc_ui_09_doctor_add_record_success -> expect(timeline_page.timeline_container).to_contain_text(unique_diag)
 Expected Catching Test Cases: TC_UI_09
-Duration: 26.84s | Exit Code: 1
+Duration: 19.72s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -68,110 +70,190 @@ tests/e2e/test_patient_ui.py::TestPatientUI::test_tc_ui_10_patient_view_own_time
 ______________ test_tc_ui_09_doctor_add_record_success[chromium] ______________
 tests\e2e\test_doctor_ui.py:167: in test_tc_ui_09_doctor_add_record_success
     expect(first_record).to_contain_text(random_trieu_chung)
-E   AssertionError: Locator expected to contain text '\u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t, m\u1ec7t m\u1ecfi k\xe9o d\xe0i 2 ng\xe0y'
+E   AssertionError: Locator expected to contain text '\u0110au t\u1ee9c ng\u1ef1c tr\xe1i, kh\xf3 th\u1edf nh\u1eb9 khi v\u1eadn \u0111\u1ed9ng'
 E   Actual value: 
-E                               2026-12-08 12:50
-E                               M� ca kh�m: MK_97156235
+E   
+E                               2026-12-10 06:45
+E   
+E                               M� ca kh�m: MK_01586576
+E   
 E                               B\xe1c s\u0129 ph\u1ee5 tr\xe1ch: BS_01
+E   
 E                               Chuy\xean khoa: N\u1ed9i t\u1ed5ng h\u1ee3p
+E   
 E                               Tri\u1ec7u ch\u1ee9ng: \u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t
+E   
 E                               Ch\u1ea9n \u0111o\xe1n: Thi\u1ebfu m\xe1u n\xe3o
+E   
 E                               Ghi ch\xfa / \u0110\u01a1n thu\u1ed1c:  Kh\xf4ng c\xf3
+E   
 E                            
 E   Call log:
 E   LocatorAssertions.to_contain_text with timeout 5000ms
 E     - waiting for locator(".record-card").first
 E     -   locator resolved to <div class="record-card">�</div>
 E     -   unexpected value "
-E                               2026-12-08 12:50
-E                               M� ca kh�m: MK_97156235
+E   
+E                               2026-12-10 06:45
+E   
+E                               M� ca kh�m: MK_01586576
+E   
 E                               B\xe1c s\u0129 ph\u1ee5 tr\xe1ch: BS_01
+E   
 E                               Chuy\xean khoa: N\u1ed9i t\u1ed5ng h\u1ee3p
+E   
 E                               Tri\u1ec7u ch\u1ee9ng: \u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t
+E   
 E                               Ch\u1ea9n \u0111o\xe1n: Thi\u1ebfu m\xe1u n\xe3o
+E   
 E                               Ghi ch\xfa / \u0110\u01a1n thu\u1ed1c:  Kh\xf4ng c\xf3
+E   
 E                           "
 E     -   locator resolved to <div class="record-card">�</div>
 E     -   unexpected value "
-E                               2026-12-08 12:50
-E                               M� ca kh�m: MK_97156235
+E   
+E                               2026-12-10 06:45
+E   
+E                               M� ca kh�m: MK_01586576
+E   
 E                               B\xe1c s\u0129 ph\u1ee5 tr\xe1ch: BS_01
+E   
 E                               Chuy\xean khoa: N\u1ed9i t\u1ed5ng h\u1ee3p
+E   
 E                               Tri\u1ec7u ch\u1ee9ng: \u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t
+E   
 E                               Ch\u1ea9n \u0111o\xe1n: Thi\u1ebfu m\xe1u n\xe3o
+E   
 E                               Ghi ch\xfa / \u0110\u01a1n thu\u1ed1c:  Kh\xf4ng c\xf3
+E   
 E                           "
 E     -   locator resolved to <div class="record-card">�</div>
 E     -   unexpected value "
-E                               2026-12-08 12:50
-E                               M� ca kh�m: MK_97156235
+E   
+E                               2026-12-10 06:45
+E   
+E                               M� ca kh�m: MK_01586576
+E   
 E                               B\xe1c s\u0129 ph\u1ee5 tr\xe1ch: BS_01
+E   
 E                               Chuy\xean khoa: N\u1ed9i t\u1ed5ng h\u1ee3p
+E   
 E                               Tri\u1ec7u ch\u1ee9ng: \u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t
+E   
 E                               Ch\u1ea9n \u0111o\xe1n: Thi\u1ebfu m\xe1u n\xe3o
+E   
 E                               Ghi ch\xfa / \u0110\u01a1n thu\u1ed1c:  Kh\xf4ng c\xf3
+E   
 E                           "
 E     -   locator resolved to <div class="record-card">�</div>
 E     -   unexpected value "
-E                               2026-12-08 12:50
-E                               M� ca kh�m: MK_97156235
+E   
+E                               2026-12-10 06:45
+E   
+E                               M� ca kh�m: MK_01586576
+E   
 E                               B\xe1c s\u0129 ph\u1ee5 tr\xe1ch: BS_01
+E   
 E                               Chuy\xean khoa: N\u1ed9i t\u1ed5ng h\u1ee3p
+E   
 E                               Tri\u1ec7u ch\u1ee9ng: \u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t
+E   
 E                               Ch\u1ea9n \u0111o\xe1n: Thi\u1ebfu m\xe1u n\xe3o
+E   
 E                               Ghi ch\xfa / \u0110\u01a1n thu\u1ed1c:  Kh\xf4ng c\xf3
+E   
 E                           "
 E     -   locator resolved to <div class="record-card">�</div>
 E     -   unexpected value "
-E                               2026-12-08 12:50
-E                               M� ca kh�m: MK_97156235
+E   
+E                               2026-12-10 06:45
+E   
+E                               M� ca kh�m: MK_01586576
+E   
 E                               B\xe1c s\u0129 ph\u1ee5 tr\xe1ch: BS_01
+E   
 E                               Chuy\xean khoa: N\u1ed9i t\u1ed5ng h\u1ee3p
+E   
 E                               Tri\u1ec7u ch\u1ee9ng: \u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t
+E   
 E                               Ch\u1ea9n \u0111o\xe1n: Thi\u1ebfu m\xe1u n\xe3o
+E   
 E                               Ghi ch\xfa / \u0110\u01a1n thu\u1ed1c:  Kh\xf4ng c\xf3
+E   
 E                           "
 E     -   locator resolved to <div class="record-card">�</div>
 E     -   unexpected value "
-E                               2026-12-08 12:50
-E                               M� ca kh�m: MK_97156235
+E   
+E                               2026-12-10 06:45
+E   
+E                               M� ca kh�m: MK_01586576
+E   
 E                               B\xe1c s\u0129 ph\u1ee5 tr\xe1ch: BS_01
+E   
 E                               Chuy\xean khoa: N\u1ed9i t\u1ed5ng h\u1ee3p
+E   
 E                               Tri\u1ec7u ch\u1ee9ng: \u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t
+E   
 E                               Ch\u1ea9n \u0111o\xe1n: Thi\u1ebfu m\xe1u n\xe3o
+E   
 E                               Ghi ch\xfa / \u0110\u01a1n thu\u1ed1c:  Kh\xf4ng c\xf3
+E   
 E                           "
 E     -   locator resolved to <div class="record-card">�</div>
 E     -   unexpected value "
-E                               2026-12-08 12:50
-E                               M� ca kh�m: MK_97156235
+E   
+E                               2026-12-10 06:45
+E   
+E                               M� ca kh�m: MK_01586576
+E   
 E                               B\xe1c s\u0129 ph\u1ee5 tr\xe1ch: BS_01
+E   
 E                               Chuy\xean khoa: N\u1ed9i t\u1ed5ng h\u1ee3p
+E   
 E                               Tri\u1ec7u ch\u1ee9ng: \u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t
+E   
 E                               Ch\u1ea9n \u0111o\xe1n: Thi\u1ebfu m\xe1u n\xe3o
+E   
 E                               Ghi ch\xfa / \u0110\u01a1n thu\u1ed1c:  Kh\xf4ng c\xf3
+E   
 E                           "
 E     -   locator resolved to <div class="record-card">�</div>
 E     -   unexpected value "
-E                               2026-12-08 12:50
-E                               M� ca kh�m: MK_97156235
+E   
+E                               2026-12-10 06:45
+E   
+E                               M� ca kh�m: MK_01586576
+E   
 E                               B\xe1c s\u0129 ph\u1ee5 tr\xe1ch: BS_01
+E   
 E                               Chuy\xean khoa: N\u1ed9i t\u1ed5ng h\u1ee3p
+E   
 E                               Tri\u1ec7u ch\u1ee9ng: \u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t
+E   
 E                               Ch\u1ea9n \u0111o\xe1n: Thi\u1ebfu m\xe1u n\xe3o
+E   
 E                               Ghi ch\xfa / \u0110\u01a1n thu\u1ed1c:  Kh\xf4ng c\xf3
+E   
 E                           "
 E     -   locator resolved to <div class="record-card">�</div>
 E     -   unexpected value "
-E                               2026-12-08 12:50
-E                               M� ca kh�m: MK_97156235
+E   
+E                               2026-12-10 06:45
+E   
+E                               M� ca kh�m: MK_01586576
+E   
 E                               B\xe1c s\u0129 ph\u1ee5 tr\xe1ch: BS_01
+E   
 E                               Chuy\xean khoa: N\u1ed9i t\u1ed5ng h\u1ee3p
+E   
 E                               Tri\u1ec7u ch\u1ee9ng: \u0110au \u0111\u1ea7u ch\xf3ng m\u1eb7t
+E   
 E                               Ch\u1ea9n \u0111o\xe1n: Thi\u1ebfu m\xe1u n\xe3o
+E   
 E                               Ghi ch\xfa / \u0110\u01a1n thu\u1ed1c:  Kh\xf4ng c\xf3
+E   
 E                           "
 =========================== short test summary info ===========================
 FAILED tests/e2e/test_doctor_ui.py::test_tc_ui_09_doctor_add_record_success[chromium]
-======================== 1 failed, 49 passed in 24.96s ========================
+======================== 1 failed, 49 passed in 18.49s ========================
 

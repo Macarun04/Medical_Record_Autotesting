@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D04 (RBAC) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D04 (RBAC) ===
 Target File: sut/DATN_TestSUT/Controllers/TimelineController.cs
-Description: Bo kiem tra phan quyen vai tro o POST /api/v1/records, cho phep Benh nhan tao ca kham.
-Expected Catching Test Cases: TC_API4_05
-Duration: 18.02s | Exit Code: 1
+Description: Noi long phan quyen RBAC o POST /api/v1/records, cho phep JWT Benh nhan tao ca kham.
+Baseline Status (Before Tightening Assertions): CAUGHT
+Catching Assertion: tests/api/test_add_record_api.py::test_api4_05_create_record_wrong_role & tests/regression/test_rbac_jwt_regression.py::test_reg_rbac_06_records_create_doctor_only -> assert status_code == 403
+Expected Catching Test Cases: TC_API4_05, TC_REG_RBAC_06
+Duration: 14.45s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -66,12 +68,12 @@ tests/e2e/test_patient_ui.py::TestPatientUI::test_tc_ui_10_patient_view_own_time
 
 ================================== FAILURES ===================================
 ___________ TestAddRecordAPI.test_api4_05_create_record_wrong_role ____________
-tests\api\test_add_record_api.py:136: in test_api4_05_create_record_wrong_role
+tests\api\test_add_record_api.py:134: in test_api4_05_create_record_wrong_role
     assert response.status_code == 403, "Ph\u1ea3i tr\u1ea3 v\u1ec1 403 Forbidden do sai ph\xe2n quy\u1ec1n"
 E   AssertionError: Ph\u1ea3i tr\u1ea3 v\u1ec1 403 Forbidden do sai ph\xe2n quy\u1ec1n
 E   assert 201 == 403
 E    +  where 201 = <Response [201]>.status_code
 =========================== short test summary info ===========================
 FAILED tests/api/test_add_record_api.py::TestAddRecordAPI::test_api4_05_create_record_wrong_role
-======================== 1 failed, 49 passed in 16.18s ========================
+======================== 1 failed, 49 passed in 13.22s ========================
 

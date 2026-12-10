@@ -5,10 +5,7 @@ import json
 
 BASE_URL = "https://localhost:7053/api/v1/doctors"
 
-# Các token giả lập phân quyền cho phân hệ tạo bác sĩ
-HEADERS_ADMIN = {"Authorization": "Bearer BearerToken_Admin_Valid"}
-HEADERS_DOCTOR = {"Authorization": "Bearer BearerToken_Doctor_Valid"}
-HEADERS_PATIENT = {"Authorization": "Bearer BearerToken_Patient_BN01"}
+# Sử dụng admin_headers, doctor_headers từ conftest.py (JWT thật ký số HMAC-SHA256)
 
 @allure.epic("API Testing - Medical Record System")
 @allure.feature("API Bác Sĩ (Doctors)")
@@ -19,13 +16,13 @@ class TestAddDoctorAPI:
     @pytest.mark.api
     @pytest.mark.smoke
     @pytest.mark.happy_path
-    def test_api7_01_create_doctor_success(self, fake_doctor_data):
+    def test_api7_01_create_doctor_success(self, fake_doctor_data, admin_headers):
         with allure.step(f"Bước 1: Chuẩn bị payload dữ liệu Bác sĩ: {fake_doctor_data['tenBacSi']}"):
             # Đính kèm payload vào report để dễ trace lỗi
             allure.attach(json.dumps(fake_doctor_data, ensure_ascii=False, indent=2), name="Request Payload", attachment_type=allure.attachment_type.JSON)
             
         with allure.step("Bước 2: Gửi request POST tới server với quyền Admin"):
-            response = requests.post(BASE_URL, json=fake_doctor_data, headers=HEADERS_ADMIN, verify=False)
+            response = requests.post(BASE_URL, json=fake_doctor_data, headers=admin_headers, verify=False)
         
         with allure.step(f"Bước 3: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -39,7 +36,7 @@ class TestAddDoctorAPI:
     @allure.title("TC_API7_02: Trùng lặp mã bác sĩ đã tồn tại trong DB")
     @pytest.mark.api
     @pytest.mark.error_path
-    def test_api7_02_create_doctor_duplicate(self):
+    def test_api7_02_create_doctor_duplicate(self, admin_headers):
         payload = {
             "maBacSi": "BS_01", # Giả sử BS_01 đã tồn tại sẵn trong DB
             "tenBacSi": "Bác sĩ trùng",
@@ -49,7 +46,7 @@ class TestAddDoctorAPI:
             allure.attach(json.dumps(payload, ensure_ascii=False, indent=2), name="Request Payload", attachment_type=allure.attachment_type.JSON)
 
         with allure.step("Bước 2: Gửi request POST tới server"):
-            response = requests.post(BASE_URL, json=payload, headers=HEADERS_ADMIN, verify=False)
+            response = requests.post(BASE_URL, json=payload, headers=admin_headers, verify=False)
         
         with allure.step(f"Bước 3: Kiểm tra Status Code phải là 409 Conflict (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -59,7 +56,7 @@ class TestAddDoctorAPI:
     @allure.title("TC_API7_03: Bỏ trống các trường NOT NULL bắt buộc")
     @pytest.mark.api
     @pytest.mark.boundary
-    def test_api7_03_create_doctor_missing_req(self):
+    def test_api7_03_create_doctor_missing_req(self, admin_headers):
         payload = {
             "maBacSi": "BS_NEW_02",
             "tenBacSi": "", # Cố tình để trống trường bắt buộc
@@ -69,7 +66,7 @@ class TestAddDoctorAPI:
             allure.attach(json.dumps(payload, ensure_ascii=False, indent=2), name="Request Payload", attachment_type=allure.attachment_type.JSON)
         
         with allure.step("Bước 2: Gửi request POST tới server"):
-            response = requests.post(BASE_URL, json=payload, headers=HEADERS_ADMIN, verify=False)
+            response = requests.post(BASE_URL, json=payload, headers=admin_headers, verify=False)
         
         with allure.step(f"Bước 3: Kiểm tra Status Code phải là 400 Bad Request (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -80,14 +77,14 @@ class TestAddDoctorAPI:
     @pytest.mark.api
     @pytest.mark.error_path
     @pytest.mark.security
-    def test_api7_04_create_doctor_wrong_role(self):
+    def test_api7_04_create_doctor_wrong_role(self, doctor_headers):
         payload = {
             "maBacSi": "BS_NEW_03",
             "tenBacSi": "Lỗi phân quyền",
             "chuyenKhoa": "Nhi khoa"
         }
         with allure.step("Bước 1: Gửi request POST với Token của Bác sĩ (Không phải Admin)"):
-            response = requests.post(BASE_URL, json=payload, headers=HEADERS_DOCTOR, verify=False)
+            response = requests.post(BASE_URL, json=payload, headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 2: Kiểm tra Status Code phải bị chặn lỗi 403 Forbidden (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)

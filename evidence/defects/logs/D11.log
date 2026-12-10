@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D11 (UI Flow) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D11 (UI Flow) ===
 Target File: sut/SUT_FrontEnd/search.html
 Description: Vo hieu hoa lenh hien thi the ket qua #patientCard sau khi tra cuu CCCD hop le tren search.html.
-Expected Catching Test Cases: TC_UI_05
-Duration: 73.99s | Exit Code: 1
+Baseline Status (Before Tightening Assertions): CAUGHT
+Catching Assertion: tests/e2e/test_doctor_ui.py::test_tc_ui_05_doctor_search_patient_success -> expect(search_page.patient_card).to_be_visible()
+Expected Catching Test Cases: TC_UI_05, TC_UI_07, TC_UI_08, TC_UI_09
+Duration: 72.85s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -246,5 +248,5 @@ FAILED tests/e2e/test_doctor_ui.py::test_tc_ui_05_doctor_search_patient_success[
 FAILED tests/e2e/test_doctor_ui.py::test_tc_ui_07_doctor_view_timeline[chromium]
 FAILED tests/e2e/test_doctor_ui.py::test_tc_ui_08_doctor_add_record_missing_fields[chromium]
 FAILED tests/e2e/test_doctor_ui.py::test_tc_ui_09_doctor_add_record_success[chromium]
-=================== 4 failed, 46 passed in 71.72s (0:01:11) ===================
+=================== 4 failed, 46 passed in 71.35s (0:01:11) ===================
 

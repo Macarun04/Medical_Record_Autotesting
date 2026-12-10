@@ -32,7 +32,7 @@ IF OBJECT_ID('Users', 'U') IS NULL
 CREATE TABLE Users (
     tenDangNhap VARCHAR(50) PRIMARY KEY, 
     matKhau VARCHAR(255) NOT NULL,
-    vaiTro NVARCHAR(20) NOT NULL CHECK (vaiTro IN (N'Bác sĩ', N'Bệnh nhân')),
+    vaiTro NVARCHAR(20) NOT NULL CHECK (vaiTro IN (N'Admin', N'Bác sĩ', N'Bệnh nhân')),
     maBacSi VARCHAR(20) NULL,
     maBenhNhan VARCHAR(20) NULL,
     CONSTRAINT FK_Users_Doctors FOREIGN KEY (maBacSi) REFERENCES Doctors(maBacSi),
@@ -81,6 +81,9 @@ IF NOT EXISTS (SELECT 1 FROM Patients WHERE maBenhNhan = 'BN_02')
     VALUES ('BN_02', '074204927301', N'Nguyễn Thị Hằng', '1994-08-20', N'Nữ', '0548625931', N'Quận 2, Hồ Chí Minh');
 
 -- 3. Seed Users
+IF NOT EXISTS (SELECT 1 FROM Users WHERE tenDangNhap = 'ADMIN_01')
+    INSERT INTO Users (tenDangNhap, matKhau, vaiTro, maBacSi, maBenhNhan)
+    VALUES ('ADMIN_01', 'AdminPass789!', N'Admin', NULL, NULL);
 IF NOT EXISTS (SELECT 1 FROM Users WHERE tenDangNhap = 'BS_NguyenVanA')
     INSERT INTO Users (tenDangNhap, matKhau, vaiTro, maBacSi, maBenhNhan)
     VALUES ('BS_NguyenVanA', 'Password123!', N'Bác sĩ', 'BS_01', NULL);

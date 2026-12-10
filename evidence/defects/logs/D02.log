@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D02 (Validation) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D02 (Validation) ===
 Target File: sut/DATN_TestSUT/Controllers/TimelineController.cs
 Description: Vo hieu hoa kiem tra do dai toi da 2000 ky tu cua TrieuChung khi tao ca kham (POST /api/v1/records).
+Baseline Status (Before Tightening Assertions): CAUGHT
+Catching Assertion: tests/api/test_add_record_api.py::test_api4_04_create_record_max_len -> assert response.status_code == 400
 Expected Catching Test Cases: TC_API4_04
-Duration: 17.56s | Exit Code: 1
+Duration: 14.98s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -66,12 +68,12 @@ tests/e2e/test_patient_ui.py::TestPatientUI::test_tc_ui_10_patient_view_own_time
 
 ================================== FAILURES ===================================
 _____________ TestAddRecordAPI.test_api4_04_create_record_max_len _____________
-tests\api\test_add_record_api.py:113: in test_api4_04_create_record_max_len
+tests\api\test_add_record_api.py:111: in test_api4_04_create_record_max_len
     assert response.status_code == 400, "Ph\u1ea3i b\xe1o 400 Bad Request khi v\u01b0\u1ee3t qu\xe1 gi\u1edbi h\u1ea1n k\xfd t\u1ef1"
 E   AssertionError: Ph\u1ea3i b\xe1o 400 Bad Request khi v\u01b0\u1ee3t qu\xe1 gi\u1edbi h\u1ea1n k\xfd t\u1ef1
 E   assert 500 == 400
 E    +  where 500 = <Response [500]>.status_code
 =========================== short test summary info ===========================
 FAILED tests/api/test_add_record_api.py::TestAddRecordAPI::test_api4_04_create_record_max_len
-======================== 1 failed, 49 passed in 15.70s ========================
+======================== 1 failed, 49 passed in 13.90s ========================
 

@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D08 (API/Schema) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D08 (API/Schema) ===
 Target File: sut/DATN_TestSUT/Controllers/DoctorsController.cs
-Description: Loc chuyen khoa xu ly sai dau tieng Viet (chuyen ky tu co dau thanh khong dau), khien truy van ?chuyenKhoa=Noi khoa tra ve mang rong [].
+Description: Loc chuyen khoa xu ly sai dau tieng Viet (chuyen 'o' co dau thanh khong dau), khien truy van ?chuyenKhoa=Noi khoa tra ve mang rong [].
+Baseline Status (Before Tightening Assertions): MISSED
+Catching Assertion: tests/api/test_doctor_list_api.py::test_api6_02_doctors_filter_exist & test_api6_04_doctors_encoding -> assert len(data) > 0 (Siet assertion kiem tra danh sach khac rong truoc vong lap)
 Expected Catching Test Cases: TC_API6_02, TC_API6_04
-Duration: 17.67s | Exit Code: 1
+Duration: 14.51s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -80,5 +82,5 @@ E    +  where 0 = len([])
 =========================== short test summary info ===========================
 FAILED tests/api/test_doctor_list_api.py::TestDoctorListAPI::test_api6_02_doctors_filter_exist
 FAILED tests/api/test_doctor_list_api.py::TestDoctorListAPI::test_api6_04_doctors_encoding
-======================== 2 failed, 48 passed in 15.81s ========================
+======================== 2 failed, 48 passed in 13.36s ========================
 

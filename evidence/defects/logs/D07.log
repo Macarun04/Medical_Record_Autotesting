@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D07 (API/Schema) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D07 (API/Schema) ===
 Target File: sut/DATN_TestSUT/Controllers/AuthController.cs
 Description: Doi ma trang thai HTTP khi dang nhap sai mat khau tu 401 Unauthorized thanh 200 OK.
+Baseline Status (Before Tightening Assertions): CAUGHT
+Catching Assertion: tests/api/test_auth_api.py::test_api1_03_login_wrong_password -> assert response.status_code == 401 & tests/e2e/test_login_ui.py::test_tc_ui_03_login_wrong_password -> expect(login_page.error_message).to_be_visible()
 Expected Catching Test Cases: TC_API1_03, TC_UI_03
-Duration: 33.33s | Exit Code: 1
+Duration: 28.42s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -113,8 +115,10 @@ E     -   locator resolved to <div id="errorMessage"></div>
 E     -   unexpected value "hidden"
 E     -   locator resolved to <div id="errorMessage"></div>
 E     -   unexpected value "hidden"
+E     -   locator resolved to <div id="errorMessage"></div>
+E     -   unexpected value "hidden"
 =========================== short test summary info ===========================
 FAILED tests/api/test_auth_api.py::TestAuthAPI::test_api1_03_login_wrong_password
 FAILED tests/e2e/test_login_ui.py::TestLoginUI::test_tc_ui_03_login_wrong_password[chromium]
-======================== 2 failed, 48 passed in 31.54s ========================
+======================== 2 failed, 48 passed in 27.15s ========================
 

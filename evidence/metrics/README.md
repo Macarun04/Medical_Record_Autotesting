@@ -20,7 +20,7 @@
 ## 2. Kết quả đo Branch Coverage (Backend SUT - `DATN_TestSUT`)
 * **Tệp bằng chứng:** `evidence/metrics/coverage.xml`, `evidence/metrics/coverage-chart.png`
 * **Kết quả tổng hợp:**
-  * **Branch Coverage:** **84,75%** (`100 / 118` nhánh điều kiện được thực thi) — **Đạt** (vượt ngưỡng cam kết `≥ 70%` là `+14,75%`).
+  * **Branch Coverage:** **84,75%** (`100 / 118` nhánh điều kiện được thực thi) — **Đạt** (vượt ngưỡng cam kết `≥ 75%` là `+9,75%`).
   * **Line Coverage:** **94,42%** (`237 / 251` dòng lệnh được thực thi).
 
 | Thành phần (`Class` / `Controller`) | Branch Coverage | Line Coverage | Số nhánh phủ / Tổng nhánh | Ghi chú nhánh chưa phủ |
@@ -30,7 +30,7 @@
 | `DoctorsController` | 83,33% | 95,45% | 20 / 24 | Nhánh điều kiện phụ khi truy vấn/tạo bác sĩ (dòng 29, 65) |
 | `TimelineController` | 77,78% | 94,44% | 14 / 18 | Tổ hợp nhiều tham số lọc đồng thời (dòng 55) & bắt lỗi phòng thủ (dòng 82, 111) |
 | `Program` & `ApplicationDbContext` | 90,00% | 94,83% | 25 / 30 | Nhánh cấu hình dự phòng môi trường phát triển (`IsDevelopment`) |
-| **Tổng cộng (`DATN_TestSUT`)** | **84,75%** | **94,42%** | **100 / 118** | **Đạt ngưỡng cam kết `≥ 70%`** |
+| **Tổng cộng (`DATN_TestSUT`)** | **84,75%** | **94,42%** | **100 / 118** | **Đạt ngưỡng cam kết `≥ 75%`** |
 
 ---
 

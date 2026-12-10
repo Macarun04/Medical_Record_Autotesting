@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D09 (API/Schema) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D09 (API/Schema) ===
 Target File: sut/DATN_TestSUT/Controllers/TimelineController.cs
 Description: Xoa truong bat buoc chanDoan khoi schema JSON response cua GET /api/v1/patients/{maBenhNhan}/record.
-Expected Catching Test Cases: TC_API3_01, TC_UI_07
-Duration: 18.06s | Exit Code: 1
+Baseline Status (Before Tightening Assertions): MISSED
+Catching Assertion: tests/api/test_timeline_api.py::test_api3_01_timeline_has_data -> assert required_record_keys.issubset(rec.keys()) (Siet assertion kiem tra du 4 khoa bat buoc trong tung phan tu records)
+Expected Catching Test Cases: TC_API3_01
+Duration: 16.79s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -69,8 +71,8 @@ _______________ TestTimelineAPI.test_api3_01_timeline_has_data ________________
 tests\api\test_timeline_api.py:35: in test_api3_01_timeline_has_data
     assert field in rec, f"B\u1ea3n ghi ca kh\xe1m thi\u1ebfu tr\u01b0\u1eddng b\u1eaft bu\u1ed9c: {field}"
 E   AssertionError: B\u1ea3n ghi ca kh\xe1m thi\u1ebfu tr\u01b0\u1eddng b\u1eaft bu\u1ed9c: chanDoan
-E   assert 'chanDoan' in {'chuyenKhoa': 'N\u1ed9i t\u1ed5ng h\u1ee3p', 'ghiChuDonThuoc': '', 'maBacSi': 'BS_01', 'maCaKham': 'MK_76806385', ...}
+E   assert 'chanDoan' in {'chuyenKhoa': 'N\u1ed9i t\u1ed5ng h\u1ee3p', 'ghiChuDonThuoc': '', 'maBacSi': 'BS_01', 'maCaKham': 'MK_35944187', ...}
 =========================== short test summary info ===========================
 FAILED tests/api/test_timeline_api.py::TestTimelineAPI::test_api3_01_timeline_has_data
-======================== 1 failed, 49 passed in 16.22s ========================
+======================== 1 failed, 49 passed in 15.35s ========================
 

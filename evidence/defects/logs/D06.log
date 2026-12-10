@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D06 (RBAC) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D06 (RBAC) ===
 Target File: sut/DATN_TestSUT/Controllers/DoctorsController.cs
-Description: Bo qua kiem tra Authorization header o GET /api/v1/doctors, cho phep truy cap khong can Token.
+Description: Bo yeu cau xac thuc JWT ([AllowAnonymous]) o GET /api/v1/doctors, cho phep truy cap khong can Token.
+Baseline Status (Before Tightening Assertions): MISSED
+Catching Assertion: tests/api/test_doctor_list_api.py::test_api6_05_doctors_no_auth -> assert response.status_code == 401 (Siet assertion tu [200, 401] thanh == 401)
 Expected Catching Test Cases: TC_API6_05
-Duration: 18.05s | Exit Code: 1
+Duration: 13.62s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -73,5 +75,5 @@ E   assert 200 == 401
 E    +  where 200 = <Response [200]>.status_code
 =========================== short test summary info ===========================
 FAILED tests/api/test_doctor_list_api.py::TestDoctorListAPI::test_api6_05_doctors_no_auth
-======================== 1 failed, 49 passed in 16.27s ========================
+======================== 1 failed, 49 passed in 12.59s ========================
 

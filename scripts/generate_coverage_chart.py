@@ -52,7 +52,7 @@ def main(xml_path: str, out_png: str) -> None:
     bars_branch = ax.bar([i - width / 2 for i in x], branch_rates, width, label="Branch Coverage (%)", color="#2563eb")
     bars_line = ax.bar([i + width / 2 for i in x], line_rates, width, label="Line Coverage (%)", color="#10b981")
 
-    ax.axhline(70.0, color="#dc2626", linestyle="--", linewidth=1.5, label="Ngưỡng cam kết Branch Coverage (70%)")
+    ax.axhline(75.0, color="#dc2626", linestyle="--", linewidth=1.5, label="Ngưỡng cam kết Branch Coverage (75%)")
 
     ax.set_ylabel("Tỷ lệ bao phủ (%)")
     ax.set_title("Độ bao phủ mã nguồn Backend SUT (DATN_TestSUT - Cobertura)")

@@ -391,4 +391,10 @@ pages/add_record_page.py: Đóng gói locator của Màn hình 4 (Thêm ca khám
 
 Lưu ý: Nếu UI của SUT thay đổi, chỉ cần cập nhật locator trong thư mục pages/, các file kịch bản trong thư mục tests/e2e/ được giữ nguyên.
 
-Tổng hợp bảng số liệu coverage từng Controller (AuthController 91,67%, PatientsController 88,24%, DoctorsController 83,33%, TimelineController 77,78%, Program 87,50%).
+# Mốc 4:
+Độ bao phủ mã nguồn (evidence/metrics/coverage.xml & coverage-chart.png): Branch Coverage đạt 84,75% (100/118), Line Coverage đạt 94,42% (237/251), vượt ngưỡng cam kết ≥ 75%.Độ ổn định trên CI (evidence/metrics/flaky-20.csv & runs-20-summary.csv): 20/20 run liên tiếp đạt trạng thái PASS (1.000/1.000 lượt chạy test case), tỷ lệ flaky 0,00%, thời gian chạy trung bình 9,45s/run.
+
+## Cập nhật Khắc phục Phân quyền RBAC (JWT ký số thật HMAC-SHA256)
+- **Kiến trúc xác thực:** Backend (`DATN_TestSUT`) sử dụng `JwtBearer` xác thực đầy đủ chữ ký `HMAC-SHA256`, `Issuer`, `Audience`, thời hạn `exp` và `ClaimTypes.Role` (`Admin`, `Doctor`, `Patient`), loại bỏ hoàn toàn cơ chế nới lỏng chữ ký hoặc kiểm tra chuỗi token giả.
+- **Kiểm thử hồi quy cô lập:** Ngoài **50 test case** thuộc phạm vi chức năng ban đầu (4 màn hình, 8 API, 21 REQ — toàn bộ đã chuyển sang dùng JWT thật sinh động từ `/api/v1/auth/login`), framework bổ sung **10 test case hồi quy bảo mật** (`tests/regression/test_rbac_jwt_regression.py`) kiểm chứng từ chối truy cập trái vai trò (`403 Forbidden`), chống truy cập chéo hồ sơ bệnh nhân (`403 Forbidden`) và từ chối JWT giả mạo chữ ký/hết hạn (`401 Unauthorized`).
+- **Nguyên tắc công bố an toàn:** Không lưu trữ khóa bí mật thật, token mẫu, dữ liệu cá nhân (PII) hay payload khai thác trong mã nguồn và thư mục `evidence/`.

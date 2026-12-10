@@ -1,7 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using System.Linq;
-using DATN_TestSUT.Models;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 using DATN_TestSUT.Models.Data;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
 
 namespace DATN_TestSUT.Controllers
 {
@@ -9,63 +12,117 @@ namespace DATN_TestSUT.Controllers
     [ApiController]
     public class AuthController : ControllerBase
     {
-        // Inject DbContext (đại diện cho Database của bạn)
         private readonly ApplicationDbContext _context;
+        private readonly IConfiguration _configuration;
 
-        public AuthController(ApplicationDbContext context) 
+        public AuthController(ApplicationDbContext context, IConfiguration configuration)
         {
             _context = context;
+            _configuration = configuration;
         }
 
+        [AllowAnonymous]
         [HttpPost("login")]
         public IActionResult Login([FromBody] LoginRequest request)
         {
-            // Xử lý TC_API1_04 & TC_API1_05: Bỏ trống dữ liệu hoặc sai định dạng
             if (request == null || string.IsNullOrWhiteSpace(request.TenDangNhap) || string.IsNullOrWhiteSpace(request.MatKhau))
             {
                 return BadRequest(new { message = "Thiếu thông tin đăng nhập." });
             }
 
-            // Truy vấn vào bảng Users theo tenDangNhap và matKhau
             var user = _context.Users.FirstOrDefault(u =>
                 u.TenDangNhap == request.TenDangNhap &&
                 u.MatKhau == request.MatKhau);
 
-            // Xử lý TC_API1_03: Trả về 401 nếu sai tài khoản/mật khẩu
             if (user == null)
             {
                 return Unauthorized(new { message = "Sai tài khoản hoặc mật khẩu" });
             }
 
-            // Xử lý TC_API1_01 & TC_API1_02: Trả về 200 OK kèm thông tin phân quyền
-            // (Trong dự án thực tế, bạn sẽ dùng JwtSecurityTokenHandler để sinh mã JWT thật tại đây)
-            string mockJwtToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.MockTokenForTesting...";
+            string normalizedRole = user.VaiTro switch
+            {
+                "Admin" => "Admin",
+                "Bác sĩ" => "Doctor",
+                "Bệnh nhân" => "Patient",
+                _ => string.Empty
+            };
 
-            if (user.VaiTro == "Bác sĩ")
+            if (string.IsNullOrEmpty(normalizedRole))
+            {
+                return BadRequest(new { message = "Lỗi hệ thống: Phân quyền không hợp lệ." });
+            }
+
+            var jwtToken = GenerateJwtToken(user, normalizedRole);
+
+            if (normalizedRole == "Admin")
             {
                 return Ok(new
                 {
-                    token = mockJwtToken,
+                    token = jwtToken,
+                    vaiTro = user.VaiTro
+                });
+            }
+
+            if (normalizedRole == "Doctor")
+            {
+                return Ok(new
+                {
+                    token = jwtToken,
                     vaiTro = user.VaiTro,
                     maBacSi = user.MaBacSi
                 });
             }
 
-            if (user.VaiTro == "Bệnh nhân")
+            return Ok(new
             {
-                return Ok(new
-                {
-                    token = mockJwtToken,
-                    vaiTro = user.VaiTro,
-                    maBenhNhan = user.MaBenhNhan
-                });
+                token = jwtToken,
+                vaiTro = user.VaiTro,
+                maBenhNhan = user.MaBenhNhan
+            });
+        }
+
+        private string GenerateJwtToken(User user, string normalizedRole)
+        {
+            var jwtKey = _configuration["Jwt:Key"]
+                ?? Environment.GetEnvironmentVariable("JWT_SECRET_KEY")
+                ?? "MedicalRecordSystem_IsolatedTestSigningKey_2026!";
+            var jwtIssuer = _configuration["Jwt:Issuer"] ?? "MedicalRecordSystem.Auth";
+            var jwtAudience = _configuration["Jwt:Audience"] ?? "MedicalRecordSystem.Client";
+
+            var claims = new List<Claim>
+            {
+                new Claim(JwtRegisteredClaimNames.Sub, user.TenDangNhap),
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
+                new Claim(ClaimTypes.Name, user.TenDangNhap),
+                new Claim(ClaimTypes.Role, normalizedRole),
+                new Claim("vaiTro", user.VaiTro)
+            };
+
+            if (!string.IsNullOrWhiteSpace(user.MaBacSi))
+            {
+                claims.Add(new Claim("maBacSi", user.MaBacSi));
             }
 
-            return BadRequest(new { message = "Lỗi hệ thống: Phân quyền không hợp lệ." });
+            if (!string.IsNullOrWhiteSpace(user.MaBenhNhan))
+            {
+                claims.Add(new Claim("maBenhNhan", user.MaBenhNhan));
+            }
+
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey));
+            var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+
+            var token = new JwtSecurityToken(
+                issuer: jwtIssuer,
+                audience: jwtAudience,
+                claims: claims,
+                expires: DateTime.UtcNow.AddHours(2),
+                signingCredentials: creds
+            );
+
+            return new JwtSecurityTokenHandler().WriteToken(token);
         }
     }
 
-    // Class DTO (Data Transfer Object) để hứng dữ liệu JSON từ Pytest
     public class LoginRequest
     {
         public string TenDangNhap { get; set; }

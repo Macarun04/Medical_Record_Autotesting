@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D01 (Validation) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D01 (Validation) ===
 Target File: sut/DATN_TestSUT/Controllers/TimelineController.cs
 Description: Bo kiem tra thieu truong ChanDoan khi tao ca kham (POST /api/v1/records), cho phep luu ca kham rong chan doan (201).
+Baseline Status (Before Tightening Assertions): CAUGHT
+Catching Assertion: tests/api/test_add_record_api.py::test_api4_03_create_record_missing -> assert response.status_code == 400
 Expected Catching Test Cases: TC_API4_03
-Duration: 20.47s | Exit Code: 1
+Duration: 14.14s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -66,12 +68,12 @@ tests/e2e/test_patient_ui.py::TestPatientUI::test_tc_ui_10_patient_view_own_time
 
 ================================== FAILURES ===================================
 _____________ TestAddRecordAPI.test_api4_03_create_record_missing _____________
-tests\api\test_add_record_api.py:88: in test_api4_03_create_record_missing
+tests\api\test_add_record_api.py:86: in test_api4_03_create_record_missing
     assert response.status_code == 400, "Ph\u1ea3i tr\u1ea3 v\u1ec1 400 Bad Request do thi\u1ebfu tr\u01b0\u1eddng b\u1eaft bu\u1ed9c"
 E   AssertionError: Ph\u1ea3i tr\u1ea3 v\u1ec1 400 Bad Request do thi\u1ebfu tr\u01b0\u1eddng b\u1eaft bu\u1ed9c
 E   assert 201 == 400
 E    +  where 201 = <Response [201]>.status_code
 =========================== short test summary info ===========================
 FAILED tests/api/test_add_record_api.py::TestAddRecordAPI::test_api4_03_create_record_missing
-======================== 1 failed, 49 passed in 18.42s ========================
+======================== 1 failed, 49 passed in 13.01s ========================
 

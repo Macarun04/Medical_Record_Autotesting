@@ -4,8 +4,7 @@ import allure
 import json
 
 BASE_URL = "https://localhost:7053/api/v1/patients"
-HEADERS_DOCTOR = {"Authorization": "Bearer BearerToken_Doctor_Valid"}
-HEADERS_PATIENT = {"Authorization": "Bearer BearerToken_Patient_BN01"}
+# Sử dụng doctor_headers, patient_headers từ conftest.py (JWT thật)
 
 @allure.epic("API Testing - Medical Record System")
 @allure.feature("API Bệnh Nhân (Patients)")
@@ -16,9 +15,9 @@ class TestPatientListAPI:
     @pytest.mark.api
     @pytest.mark.smoke
     @pytest.mark.happy_path
-    def test_api8_01_get_patients_success(self):
+    def test_api8_01_get_patients_success(self, doctor_headers):
         with allure.step("Bước 1: Gửi request GET tới server bằng Token Bác sĩ"):
-            response = requests.get(BASE_URL, headers=HEADERS_DOCTOR, verify=False)
+            response = requests.get(BASE_URL, headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -32,9 +31,9 @@ class TestPatientListAPI:
     @allure.title("TC_API8_02: Lọc danh sách trả về mảng rỗng khi điều kiện tìm kiếm không khớp")
     @pytest.mark.api
     @pytest.mark.boundary
-    def test_api8_02_get_patients_empty(self):
+    def test_api8_02_get_patients_empty(self, doctor_headers):
         with allure.step("Bước 1: Gửi request GET kèm query search không tồn tại"):
-            response = requests.get(f"{BASE_URL}?search=KhongCoAiTonTaiTrongNay12345", headers=HEADERS_DOCTOR, verify=False)
+            response = requests.get(f"{BASE_URL}?search=KhongCoAiTonTaiTrongNay12345", headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -49,9 +48,9 @@ class TestPatientListAPI:
     @allure.title("TC_API8_03: Kiểm thử biên với tham số phân trang sai định dạng")
     @pytest.mark.api
     @pytest.mark.boundary
-    def test_api8_03_get_patients_invalid_param(self):
+    def test_api8_03_get_patients_invalid_param(self, doctor_headers):
         with allure.step("Bước 1: Gửi request GET kèm tham số phân trang sai (page âm, pageSize chứa chữ)"):
-            response = requests.get(f"{BASE_URL}?page=-1&pageSize=abc", headers=HEADERS_DOCTOR, verify=False)
+            response = requests.get(f"{BASE_URL}?page=-1&pageSize=abc", headers=doctor_headers, verify=False)
         
         with allure.step(f"Bước 2: Kiểm tra server xử lý an toàn (400 hoặc fallback 200) (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
@@ -62,9 +61,9 @@ class TestPatientListAPI:
     @pytest.mark.api
     @pytest.mark.error_path
     @pytest.mark.security
-    def test_api8_04_get_patients_wrong_role(self):
+    def test_api8_04_get_patients_wrong_role(self, patient_headers):
         with allure.step("Bước 1: Gửi request GET lấy danh sách toàn viện nhưng dùng Token Bệnh nhân"):
-            response = requests.get(BASE_URL, headers=HEADERS_PATIENT, verify=False)
+            response = requests.get(BASE_URL, headers=patient_headers, verify=False)
         
         with allure.step(f"Bước 2: Kiểm tra server chặn quyền 403 Forbidden (Nhận được: {response.status_code})"):
             allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)

@@ -20,32 +20,34 @@ fake = Faker("vi_VN")
 # ==========================================
 # 1. FIXTURES AUTH API (Lấy Token tự động)
 # ==========================================
-@pytest.fixture(scope="session")
-def doctor_headers():
-    """Tự động gọi API Đăng nhập bằng tài khoản Bác sĩ, lấy Token."""
+def _login_and_get_headers(username: str, password: str) -> dict:
     response = requests.post(
         f"{BASE_URL}/auth/login",
-        json={"tenDangNhap": "BS_NguyenVanA", "matKhau": "Password123!"},
+        json={"tenDangNhap": username, "matKhau": password},
         verify=False,
     )
-    if response.status_code == 200:
-        token = response.json().get("token")
-        return {"Authorization": f"Bearer {token}"}
-    return {"Authorization": "Bearer fake_doctor_token_123"}
+    assert response.status_code == 200, f"Không lấy được JWT thật cho {username}: {response.status_code}"
+    token = response.json().get("token")
+    assert token and token.count(".") == 2, f"Token trả về cho {username} không đúng cấu trúc JWT"
+    return {"Authorization": f"Bearer {token}"}
+
+
+@pytest.fixture(scope="session")
+def admin_headers():
+    """Cấp phát JWT thật cho tài khoản Admin trong môi trường kiểm thử cô lập."""
+    return _login_and_get_headers("ADMIN_01", "AdminPass789!")
+
+
+@pytest.fixture(scope="session")
+def doctor_headers():
+    """Cấp phát JWT thật cho tài khoản Bác sĩ trong môi trường kiểm thử cô lập."""
+    return _login_and_get_headers("BS_NguyenVanA", "Password123!")
 
 
 @pytest.fixture(scope="session")
 def patient_headers():
-    """Tự động gọi API Đăng nhập bằng tài khoản Bệnh nhân."""
-    response = requests.post(
-        f"{BASE_URL}/auth/login",
-        json={"tenDangNhap": "BN_TranThiB", "matKhau": "PatientPass456!"},
-        verify=False,
-    )
-    if response.status_code == 200:
-        token = response.json().get("token")
-        return {"Authorization": f"Bearer {token}"}
-    return {"Authorization": "Bearer fake_patient_token_456"}
+    """Cấp phát JWT thật cho tài khoản Bệnh nhân trong môi trường kiểm thử cô lập."""
+    return _login_and_get_headers("BN_TranThiB", "PatientPass456!")
 
 
 # ==========================================

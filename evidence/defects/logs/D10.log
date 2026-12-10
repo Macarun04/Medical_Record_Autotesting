@@ -1,8 +1,10 @@
-=== DEFECT EXPERIMENT LOG: D10 (UI Flow) ===
+=== DEFECT EXPERIMENT LOG (POST-TIGHTENING): D10 (UI Flow) ===
 Target File: sut/SUT_FrontEnd/login.html
 Description: Xoa thuoc tinh HTML5 required tren input #username va #password o man hinh login.html, khong chan submit form bo trong.
+Baseline Status (Before Tightening Assertions): CAUGHT
+Catching Assertion: tests/e2e/test_login_ui.py::test_tc_ui_04_login_empty_fields -> assert is_valid is False and len(validation_msg) > 0
 Expected Catching Test Cases: TC_UI_04
-Duration: 23.06s | Exit Code: 1
+Duration: 20.12s | Exit Code: 1
 ============================================================
 
 ============================= test session starts =============================
@@ -93,5 +95,5 @@ E     -   locator resolved to <input type="text" id="username" placeholder="Nh\u
 E     -   unexpected value "null"
 =========================== short test summary info ===========================
 FAILED tests/e2e/test_login_ui.py::TestLoginUI::test_tc_ui_04_login_empty_fields[chromium]
-======================== 1 failed, 49 passed in 21.21s ========================
+======================== 1 failed, 49 passed in 18.66s ========================
 
