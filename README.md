@@ -331,11 +331,11 @@ Thuộc tính || Kiểu dữ liệu SQL || Ràng buộc, ý nghĩa
 - TC_API5_03 (Validation - Thiếu trường bắt buộc): Gửi Request bỏ trống hoặc null các trường cốt lõi như soCCCD, hoVaTen hoặc ngaySinh.
 ->  Kết quả: HTTP 400 Bad Request; Báo lỗi thiếu thông tin bắt buộc.
 
-- TC_API5_04 (Boundary - Tối giản dữ liệu): Gửi Request chỉ điền các trường bắt buộc, hoàn toàn bỏ trống các trường tùy chọn (sdt, diaChi, gioiTinh).
-->  Kết quả: HTTP 201 Created; Vẫn tạo thành công và hệ thống tự gán giá trị mặc định cho trường giới tính (nếu cần).
+- TC_API5_04 (Boundary - Thiếu trường NOT NULL phụ): Gửi Request bỏ trống hoặc không truyền sdt và diaChi (hai trường DB yêu cầu NOT NULL).
+->  Kết quả: HTTP 400 Bad Request; API chặn lại do thiếu sdt và diaChi.
 
-- TC_API5_05 (Validation - Sai định dạng Content-Type): Gửi Request body dưới dạng text/plain hoặc x-www-form-urlencoded thay vì chuẩn application/json.
-->  Kết quả: HTTP 415 Unsupported Media Type (hoặc 400); Hệ thống chặn request do sai định dạng.
+- TC_API5_05 (Validation - Sai định dạng DateTime): Gửi Request có ngaySinh sai định dạng/không hợp lệ (ví dụ: ngày 32/13).
+->  Kết quả: HTTP 400 Bad Request; ASP.NET Core tự động chặn giá trị ngày tháng không hợp lệ.
 ----------------------            
 
 # API 6 (Lấy danh sách Bác sĩ (bổ trợ UI) - API dùng để fill dữ liệu bác sĩ phụ trách): 
@@ -363,17 +363,17 @@ Thuộc tính || Kiểu dữ liệu SQL || Ràng buộc, ý nghĩa
 - TC_API6_01 (Happy Path - Lấy tất cả): Gửi Request không đính kèm query parameter ?chuyenKhoa=
 ->  Kết quả: HTTP 200 OK; Trả về mảng JSON chứa toàn bộ danh sách bác sĩ có trong hệ thống.
 
-- TC_API6_02 (Happy Path - Lọc có dữ liệu): Gửi Request đính kèm tham số ?chuyenKhoa=Nội tổng hợp (chuyên khoa có tồn tại bác sĩ trong DB).
-->  Kết quả: HTTP 200 OK; Trả về mảng JSON chỉ chứa các bác sĩ thuộc khoa Nội tổng hợp.
+- TC_API6_02 (Happy Path - Lọc có dữ liệu): Gửi Request đính kèm tham số ?chuyenKhoa=Nội khoa (chuyên khoa có tồn tại bác sĩ trong DB).
+->  Kết quả: HTTP 200 OK; Trả về mảng JSON chỉ chứa các bác sĩ thuộc khoa Nội khoa.
 
 - TC_API6_03 (Boundary - Lọc không có dữ liệu): Gửi Request đính kèm tham số ?chuyenKhoa=Nha khoa (chuyên khoa chưa có bác sĩ nào phụ trách).
 ->  Kết quả: HTTP 200 OK; Trả về một mảng rỗng [].
 
-- TC_API6_04 (Validation - Encoding URL): Gửi Request đính kèm tham số chứa dấu cách hoặc ký tự tiếng Việt đã được mã hóa URL (Ví dụ: ?chuyenKhoa=Nội%20tổng%20hợp).
+- TC_API6_04 (Validation - Encoding URL): Gửi Request đính kèm tham số chứa dấu cách hoặc ký tự tiếng Việt đã được mã hóa URL (Ví dụ: ?chuyenKhoa=Nội%20khoa).
 ->  Kết quả: HTTP 200 OK; Backend tự động decode thành công và trả về danh sách bác sĩ tương ứng.
 
-- TC_API6_05 (Security - Sai Method): Cố tình sử dụng phương thức POST hoặc DELETE gọi vào endpoint /api/v1/doctors thay vì GET.
-->  Kết quả: HTTP 405 Method Not Allowed; Backend từ chối xử lý do sai thao tác HTTP.
+- TC_API6_05 (Security - Không truyền Token): Gửi yêu cầu GET vào endpoint /api/v1/doctors mà không đính kèm Authorization token.
+->  Kết quả: HTTP 401 Unauthorized; Backend từ chối truy cập do thiếu token xác thực.
 ------------------------
 
 # POM
@@ -392,9 +392,10 @@ pages/add_record_page.py: Đóng gói locator của Màn hình 4 (Thêm ca khám
 Lưu ý: Nếu UI của SUT thay đổi, chỉ cần cập nhật locator trong thư mục pages/, các file kịch bản trong thư mục tests/e2e/ được giữ nguyên.
 
 # Mốc 4:
-Độ bao phủ mã nguồn (evidence/metrics/coverage.xml & coverage-chart.png): Branch Coverage đạt 84,75% (100/118), Line Coverage đạt 94,42% (237/251), vượt ngưỡng cam kết ≥ 75%.Độ ổn định trên CI (evidence/metrics/flaky-20.csv & runs-20-summary.csv): 20/20 run liên tiếp đạt trạng thái PASS (1.000/1.000 lượt chạy test case), tỷ lệ flaky 0,00%, thời gian chạy trung bình 9,45s/run.
+- **Độ bao phủ mã nguồn (`evidence/metrics/coverage.xml`, CI #27 / `306fc59` — 60 test):** Branch Coverage đạt **86,29% (107/124)**, Line Coverage đạt **97,72% (257/263)** (vượt ngưỡng gốc 70% trong kế hoạch và ngưỡng cập nhật 75% từ `97fc176`; chỉ đo backend .NET, chưa có cổng chặn tự động trong CI).
+- **Độ ổn định trên CI (`evidence/metrics/runs-20-summary.csv` & `flaky-20.csv`, mốc `97fc176` / run `48490800974` — 50 test):** 20/20 run liên tiếp đạt `PASS` (1.000/1.000 lượt thực thi), tỷ lệ flaky **0,00%**, thời gian trung bình **9,53 s/run** (min 8,46 s · trung vị 9,68 s · max 10,56 s). 10 test hồi quy RBAC/JWT mới có 1 lượt chạy tại CI #27.
 
 ## Cập nhật Khắc phục Phân quyền RBAC (JWT ký số thật HMAC-SHA256)
 - **Kiến trúc xác thực:** Backend (`DATN_TestSUT`) sử dụng `JwtBearer` xác thực đầy đủ chữ ký `HMAC-SHA256`, `Issuer`, `Audience`, thời hạn `exp` và `ClaimTypes.Role` (`Admin`, `Doctor`, `Patient`), loại bỏ hoàn toàn cơ chế nới lỏng chữ ký hoặc kiểm tra chuỗi token giả.
 - **Kiểm thử hồi quy cô lập:** Ngoài **50 test case** thuộc phạm vi chức năng ban đầu (4 màn hình, 8 API, 21 REQ — toàn bộ đã chuyển sang dùng JWT thật sinh động từ `/api/v1/auth/login`), framework bổ sung **10 test case hồi quy bảo mật** (`tests/regression/test_rbac_jwt_regression.py`) kiểm chứng từ chối truy cập trái vai trò (`403 Forbidden`), chống truy cập chéo hồ sơ bệnh nhân (`403 Forbidden`) và từ chối JWT giả mạo chữ ký/hết hạn (`401 Unauthorized`).
-- **Nguyên tắc công bố an toàn:** Không lưu trữ khóa bí mật thật, token mẫu, dữ liệu cá nhân (PII) hay payload khai thác trong mã nguồn và thư mục `evidence/`.
+- **Nguyên tắc công bố an toàn:** Không lưu trữ khóa bí mật production, dữ liệu cá nhân thật (PII) hay payload khai thác trong mã nguồn và thư mục `evidence/`. *(Lưu ý: kho mã vẫn chứa tài khoản thử nghiệm cứng, mật khẩu dạng rõ trong dữ liệu seed và khóa ký JWT dự phòng chỉ dành cho môi trường kiểm thử cô lập; luồng CI hiện chưa ghi đè biến `JWT_SECRET_KEY`.)*
