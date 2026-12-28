@@ -11,3 +11,6 @@ allure-pytest==2.13.5
 
 # Thư viện gọi API (Dành cho 30 Test case API)
 requests==2.31.0
+
+# Vẽ biểu đồ độ bao phủ
+matplotlib>=3.8.0
