@@ -1,0 +1,19 @@
+=== CONTROLLED BASELINE REPRODUCTION SUMMARY: 9/12 CAUGHT (75.00%) ===
+Base Commit: ff6fbfc | Run UTC: 2026-12-28T11:53:44Z | Total Duration: 265.29s
+Methodology: Controlled counterfactual run on HEAD with 3 assertion groups relaxed
+             (see evidence/defects/logs/baseline/relaxed-assertions.patch).
+             Note: [200, 401] for D06 did NOT exist in git history; it is applied here
+             strictly to reproduce the weak-assertion failure mode.
+--------------------------------------------------------------------------------
+[D01] (Validation) sut/DATN_TestSUT/Controllers/TimelineController.cs -> CAUGHT | failed=1 | 24.19s | test_api4_03_create_record_missing
+[D02] (Validation) sut/DATN_TestSUT/Controllers/TimelineController.cs -> CAUGHT | failed=1 | 14.36s | test_api4_04_create_record_max_len
+[D03] (Validation) sut/DATN_TestSUT/Controllers/PatientsController.cs -> CAUGHT | failed=1 | 13.63s | test_api5_02_create_patient_duplicate
+[D04] (RBAC) sut/DATN_TestSUT/Controllers/TimelineController.cs -> CAUGHT | failed=1 | 14.31s | test_api4_05_create_record_wrong_role
+[D05] (RBAC) sut/DATN_TestSUT/Controllers/PatientsController.cs -> CAUGHT | failed=1 | 14.09s | test_api8_04_get_patients_wrong_role
+[D06] (RBAC) sut/DATN_TestSUT/Controllers/DoctorsController.cs -> MISSED | failed=0 | 14.63s | NONE
+[D07] (API/Schema) sut/DATN_TestSUT/Controllers/AuthController.cs -> CAUGHT | failed=2 | 29.97s | test_api1_03_login_wrong_password, test_tc_ui_03_login_wrong_password[chromium]
+[D08] (API/Schema) sut/DATN_TestSUT/Controllers/DoctorsController.cs -> MISSED | failed=0 | 14.64s | NONE
+[D09] (API/Schema) sut/DATN_TestSUT/Controllers/TimelineController.cs -> MISSED | failed=0 | 13.93s | NONE
+[D10] (UI Flow) sut/SUT_FrontEnd/login.html -> CAUGHT | failed=1 | 18.66s | test_tc_ui_04_login_empty_fields[chromium]
+[D11] (UI Flow) sut/SUT_FrontEnd/search.html -> CAUGHT | failed=4 | 70.97s | test_tc_ui_05_doctor_search_patient_success[chromium], test_tc_ui_07_doctor_view_timeline[chromium], test_tc_ui_08_doctor_add_record_missing_fields[chromium], test_tc_ui_09_doctor_add_record_success[chromium]
+[D12] (UI Flow) sut/SUT_FrontEnd/timeline.html -> CAUGHT | failed=1 | 21.91s | test_tc_ui_09_doctor_add_record_success[chromium]

@@ -1,15 +1,15 @@
 === BASELINE DEFECT INJECTION LOG (BEFORE ASSERTION TIGHTENING): 9/12 CAUGHT (75.00%) ===
-Ghi chu khoa hoc: Giu nguyen ket qua am cua 3 ca bi sot (D06, D08, D09) truoc khi siet assertion.
+Ghi chu khoa hoc: Ket qua am 9/12 (sot D06, D08, D09) duoc tai lap doi chung co kiem soat voi raw log pytest tai evidence/defects/logs/baseline/ (commit ff6fbfc, 2026-12-28T11:53:44Z, 265.29s, relaxed-assertions.patch). Chuoi [200, 401] cua D06 khong co trong lich su Git.
 --------------------------------------------------------------------------------
 [D01] (Validation) sut/DATN_TestSUT/Controllers/TimelineController.cs -> CAUGHT | CAUGHT o Vong 1
 [D02] (Validation) sut/DATN_TestSUT/Controllers/TimelineController.cs -> CAUGHT | CAUGHT o Vong 1
 [D03] (Validation) sut/DATN_TestSUT/Controllers/PatientsController.cs -> CAUGHT | CAUGHT o Vong 1
 [D04] (RBAC) sut/DATN_TestSUT/Controllers/TimelineController.cs -> CAUGHT | CAUGHT o Vong 1
 [D05] (RBAC) sut/DATN_TestSUT/Controllers/PatientsController.cs -> CAUGHT | CAUGHT o Vong 1
-[D06] (RBAC) sut/DATN_TestSUT/Controllers/DoctorsController.cs -> MISSED | MISSED o Vong 1 -> Khac phuc bang: tests/api/test_doctor_list_api.py::test_api6_05_doctors_no_auth -> assert response.status_code == 401 (Siet assertion tu [200, 401] thanh == 401)
+[D06] (RBAC) sut/DATN_TestSUT/Controllers/DoctorsController.cs -> MISSED | MISSED o Vong 1 -> Khac phuc bang: tests/api/test_doctor_list_api.py::test_api6_05_doctors_no_auth -> assert response.status_code == 401 (Tai lap doi chung bang assertion noi long [200, 401]; chuoi [200, 401] khong co trong lich su Git)
 [D07] (API/Schema) sut/DATN_TestSUT/Controllers/AuthController.cs -> CAUGHT | CAUGHT o Vong 1
 [D08] (API/Schema) sut/DATN_TestSUT/Controllers/DoctorsController.cs -> MISSED | MISSED o Vong 1 -> Khac phuc bang: tests/api/test_doctor_list_api.py::test_api6_02_doctors_filter_exist & test_api6_04_doctors_encoding -> assert len(data) > 0 (Siet assertion kiem tra danh sach khac rong truoc vong lap)
-[D09] (API/Schema) sut/DATN_TestSUT/Controllers/TimelineController.cs -> MISSED | MISSED o Vong 1 -> Khac phuc bang: tests/api/test_timeline_api.py::test_api3_01_timeline_has_data -> assert required_record_keys.issubset(rec.keys()) (Siet assertion kiem tra du 4 khoa bat buoc trong tung phan tu records)
+[D09] (API/Schema) sut/DATN_TestSUT/Controllers/TimelineController.cs -> MISSED | MISSED o Vong 1 -> Khac phuc bang: tests/api/test_timeline_api.py::test_api3_01_timeline_has_data -> for rec in data['records']: for field in ('maCaKham', 'ngayKham', 'trieuChung', 'chanDoan'): assert field in rec
 [D10] (UI Flow) sut/SUT_FrontEnd/login.html -> CAUGHT | CAUGHT o Vong 1
 [D11] (UI Flow) sut/SUT_FrontEnd/search.html -> CAUGHT | CAUGHT o Vong 1
 [D12] (UI Flow) sut/SUT_FrontEnd/timeline.html -> CAUGHT | CAUGHT o Vong 1

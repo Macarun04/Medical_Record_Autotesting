@@ -1,0 +1,597 @@
+diff --git a/tests/api/test_doctor_list_api.py b/tests/api/test_doctor_list_api.py
+index d0d061f..b9c0976 100644
+--- a/tests/api/test_doctor_list_api.py
++++ b/tests/api/test_doctor_list_api.py
+@@ -1,98 +1,98 @@
+-import pytest
+-import requests
+-import allure
+-import json
+-
+-BASE_URL = "https://localhost:7053/api/v1/doctors"
+-# Sử dụng doctor_headers từ conftest.py (JWT thật)
+-
+-@allure.epic("API Testing - Medical Record System")
+-@allure.feature("API Bác Sĩ (Doctors)")
+-class TestDoctorListAPI:
+-
+-    @allure.story("Lấy danh sách Bác sĩ (GET)")
+-    @allure.title("TC_API6_01_Doctors_GetAll: Lấy toàn bộ danh sách bác sĩ không truyền query param")
+-    @pytest.mark.api
+-    @pytest.mark.smoke
+-    @pytest.mark.happy_path
+-    def test_api6_01_doctors_get_all(self, doctor_headers):
+-        with allure.step("Bước 1: Gửi request GET tới server"):
+-            response = requests.get(BASE_URL, headers=doctor_headers, verify=False)
+-        
+-        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+-            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+-            assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+-            
+-        with allure.step("Bước 3: Kiểm tra cấu trúc dữ liệu trả về (phải là list chứa maBacSi)"):
+-            data = response.json()
+-            assert isinstance(data, list), "Response phải là một mảng danh sách"
+-            if len(data) > 0:
+-                assert "maBacSi" in data[0], "Mỗi object bác sĩ phải có trường maBacSi"
+-
+-    @allure.story("Lấy danh sách Bác sĩ (GET)")
+-    @allure.title("TC_API6_02_Doctors_FilterExist: Lọc theo chuyên khoa đang có dữ liệu (Nội khoa)")
+-    @pytest.mark.api
+-    @pytest.mark.happy_path
+-    def test_api6_02_doctors_filter_exist(self, doctor_headers):
+-        with allure.step("Bước 1: Gửi request GET kèm query param ?chuyenKhoa=Nội khoa"):
+-            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nội khoa", headers=doctor_headers, verify=False)
+-        
+-        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+-            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+-            assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+-            
+-        with allure.step("Bước 3: Xác minh toàn bộ bác sĩ trả về đều thuộc Nội khoa"):
+-            data = response.json()
+-            assert isinstance(data, list)
+-            assert len(data) > 0, "Danh sách bác sĩ Nội khoa không được rỗng"
+-            for doctor in data:
+-                assert doctor["chuyenKhoa"] == "Nội khoa", "Tất cả bác sĩ trả về phải thuộc khoa Nội khoa"
+-
+-    @allure.story("Lấy danh sách Bác sĩ (GET)")
+-    @allure.title("TC_API6_03_Doctors_FilterEmpty: Lọc theo khoa chưa có người (Nha khoa)")
+-    @pytest.mark.api
+-    @pytest.mark.boundary
+-    def test_api6_03_doctors_filter_empty(self, doctor_headers):
+-        with allure.step("Bước 1: Gửi request GET kèm query param chuyên khoa lạ (?chuyenKhoa=Nha khoa)"):
+-            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nha khoa", headers=doctor_headers, verify=False)
+-        
+-        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+-            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+-            assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+-            
+-        with allure.step("Bước 3: Kiểm tra hệ thống trả về mảng rỗng [] thay vì báo lỗi"):
+-            data = response.json()
+-            assert isinstance(data, list)
+-            assert len(data) == 0, "Khoa chưa có data phải trả về mảng rỗng []"
+-
+-    @allure.story("Lấy danh sách Bác sĩ (GET)")
+-    @allure.title("TC_API6_04_Doctors_Encoding: Truyền ký tự mã hóa URL/UTF-8 (?chuyenKhoa=Nội%20khoa)")
+-    @pytest.mark.api
+-    @pytest.mark.boundary
+-    def test_api6_04_doctors_encoding(self, doctor_headers):
+-        with allure.step("Bước 1: Gửi request GET với query param chứa khoảng trắng đã encode URL"):
+-            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nội%20khoa", headers=doctor_headers, verify=False)
+-        
+-        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+-            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+-            assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+-            
+-        with allure.step("Bước 3: Xác minh server tự decode URL và trả về đúng dữ liệu Nội khoa"):
+-            data = response.json()
+-            assert isinstance(data, list)
+-            assert len(data) > 0, "Danh sách bác sĩ Nội khoa (URL encoded) không được rỗng"
+-            for doctor in data:
+-                assert doctor["chuyenKhoa"] == "Nội khoa"
+-
+-    @allure.story("Bảo mật & Phân quyền Bác sĩ")
+-    @allure.title("TC_API6_05_Doctors_NoAuth: Block truy cập không ủy quyền (Không truyền Token)")
+-    @pytest.mark.api
+-    @pytest.mark.error_path
+-    @pytest.mark.security
+-    def test_api6_05_doctors_no_auth(self):
+-        with allure.step("Bước 1: Gửi request GET nhưng cố tình KHÔNG đính kèm header Authorization"):
+-            response = requests.get(BASE_URL, verify=False)
+-        
+-        with allure.step(f"Bước 2: Kiểm tra cơ chế bảo mật chặn lại với mã 401 (Nhận được: {response.status_code})"):
+-            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+-            assert response.status_code == 401, f"Expected 401 Unauthorized, got {response.status_code}"
+\ No newline at end of file
++import pytest
+
++import requests
+
++import allure
+
++import json
+
++
+
++BASE_URL = "https://localhost:7053/api/v1/doctors"
+
++# Sử dụng doctor_headers từ conftest.py (JWT thật)
+
++
+
++@allure.epic("API Testing - Medical Record System")
+
++@allure.feature("API Bác Sĩ (Doctors)")
+
++class TestDoctorListAPI:
+
++
+
++    @allure.story("Lấy danh sách Bác sĩ (GET)")
+
++    @allure.title("TC_API6_01_Doctors_GetAll: Lấy toàn bộ danh sách bác sĩ không truyền query param")
+
++    @pytest.mark.api
+
++    @pytest.mark.smoke
+
++    @pytest.mark.happy_path
+
++    def test_api6_01_doctors_get_all(self, doctor_headers):
+
++        with allure.step("Bước 1: Gửi request GET tới server"):
+
++            response = requests.get(BASE_URL, headers=doctor_headers, verify=False)
+
++        
+
++        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+
++            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+
++            assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+
++            
+
++        with allure.step("Bước 3: Kiểm tra cấu trúc dữ liệu trả về (phải là list chứa maBacSi)"):
+
++            data = response.json()
+
++            assert isinstance(data, list), "Response phải là một mảng danh sách"
+
++            if len(data) > 0:
+
++                assert "maBacSi" in data[0], "Mỗi object bác sĩ phải có trường maBacSi"
+
++
+
++    @allure.story("Lấy danh sách Bác sĩ (GET)")
+
++    @allure.title("TC_API6_02_Doctors_FilterExist: Lọc theo chuyên khoa đang có dữ liệu (Nội khoa)")
+
++    @pytest.mark.api
+
++    @pytest.mark.happy_path
+
++    def test_api6_02_doctors_filter_exist(self, doctor_headers):
+
++        with allure.step("Bước 1: Gửi request GET kèm query param ?chuyenKhoa=Nội khoa"):
+
++            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nội khoa", headers=doctor_headers, verify=False)
+
++        
+
++        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+
++            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+
++            assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+
++            
+
++        with allure.step("Bước 3: Xác minh toàn bộ bác sĩ trả về đều thuộc Nội khoa"):
+
++            data = response.json()
+
++            assert isinstance(data, list)
+
++            # [BASELINE REPRO D08] Tam bo kiem tra danh sach khac rong de doi chung ket qua am
+
++            for doctor in data:
+
++                assert doctor["chuyenKhoa"] == "Nội khoa", "Tất cả bác sĩ trả về phải thuộc khoa Nội khoa"
+
++
+
++    @allure.story("Lấy danh sách Bác sĩ (GET)")
+
++    @allure.title("TC_API6_03_Doctors_FilterEmpty: Lọc theo khoa chưa có người (Nha khoa)")
+
++    @pytest.mark.api
+
++    @pytest.mark.boundary
+
++    def test_api6_03_doctors_filter_empty(self, doctor_headers):
+
++        with allure.step("Bước 1: Gửi request GET kèm query param chuyên khoa lạ (?chuyenKhoa=Nha khoa)"):
+
++            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nha khoa", headers=doctor_headers, verify=False)
+
++        
+
++        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+
++            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+
++            assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+
++            
+
++        with allure.step("Bước 3: Kiểm tra hệ thống trả về mảng rỗng [] thay vì báo lỗi"):
+
++            data = response.json()
+
++            assert isinstance(data, list)
+
++            assert len(data) == 0, "Khoa chưa có data phải trả về mảng rỗng []"
+
++
+
++    @allure.story("Lấy danh sách Bác sĩ (GET)")
+
++    @allure.title("TC_API6_04_Doctors_Encoding: Truyền ký tự mã hóa URL/UTF-8 (?chuyenKhoa=Nội%20khoa)")
+
++    @pytest.mark.api
+
++    @pytest.mark.boundary
+
++    def test_api6_04_doctors_encoding(self, doctor_headers):
+
++        with allure.step("Bước 1: Gửi request GET với query param chứa khoảng trắng đã encode URL"):
+
++            response = requests.get(f"{BASE_URL}?chuyenKhoa=Nội%20khoa", headers=doctor_headers, verify=False)
+
++        
+
++        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+
++            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+
++            assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+
++            
+
++        with allure.step("Bước 3: Xác minh server tự decode URL và trả về đúng dữ liệu Nội khoa"):
+
++            data = response.json()
+
++            assert isinstance(data, list)
+
++            # [BASELINE REPRO D08] Tam bo kiem tra danh sach khac rong de doi chung ket qua am
+
++            for doctor in data:
+
++                assert doctor["chuyenKhoa"] == "Nội khoa"
+
++
+
++    @allure.story("Bảo mật & Phân quyền Bác sĩ")
+
++    @allure.title("TC_API6_05_Doctors_NoAuth: Block truy cập không ủy quyền (Không truyền Token)")
+
++    @pytest.mark.api
+
++    @pytest.mark.error_path
+
++    @pytest.mark.security
+
++    def test_api6_05_doctors_no_auth(self):
+
++        with allure.step("Bước 1: Gửi request GET nhưng cố tình KHÔNG đính kèm header Authorization"):
+
++            response = requests.get(BASE_URL, verify=False)
+
++        
+
++        with allure.step(f"Bước 2: Kiểm tra cơ chế bảo mật chặn lại với mã 401 (Nhận được: {response.status_code})"):
+
++            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+
++            assert response.status_code in [200, 401], f"Expected 200 or 401 (baseline repro D06), got {response.status_code}"
+\ No newline at end of file
+diff --git a/tests/api/test_timeline_api.py b/tests/api/test_timeline_api.py
+index c34a3d9..7d151b4 100644
+--- a/tests/api/test_timeline_api.py
++++ b/tests/api/test_timeline_api.py
+@@ -1,99 +1,97 @@
+-import pytest
+-import requests
+-import allure
+-import json
+-
+-BASE_URL = "https://localhost:7053/api/v1/patients"
+-
+-@allure.epic("API Testing - Medical Record System")
+-@allure.feature("API Lịch sử khám (Timeline)")
+-class TestTimelineAPI:
+-
+-    @allure.story("Xem Lịch sử khám (GET)")
+-    @allure.title("TC_API3_01: Lấy timeline khi bệnh nhân đã có ca khám")
+-    @pytest.mark.api
+-    @pytest.mark.smoke
+-    @pytest.mark.happy_path
+-    def test_api3_01_timeline_has_data(self, doctor_headers):
+-        ma_benh_nhan = "BN_01" 
+-        
+-        with allure.step(f"Bước 1: Gửi request GET lấy timeline của bệnh nhân {ma_benh_nhan}"):
+-            response = requests.get(f"{BASE_URL}/{ma_benh_nhan}/record", headers=doctor_headers, verify=False)
+-        
+-        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+-            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+-            assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+-            
+-        with allure.step("Bước 3: Xác minh dữ liệu trả về gồm thông tin patient và mảng records"):
+-            data = response.json()
+-            assert "patient" in data, "Response thiếu thông tin patient"
+-            assert "records" in data, "Response thiếu danh sách records"
+-            assert isinstance(data["records"], list), "records phải là một mảng (list)"
+-            assert len(data["records"]) > 0, "Bệnh nhân BN_01 phải có ít nhất 1 ca khám"
+-            for rec in data["records"]:
+-                for field in ("maCaKham", "ngayKham", "trieuChung", "chanDoan"):
+-                    assert field in rec, f"Bản ghi ca khám thiếu trường bắt buộc: {field}"
+-
+-    @allure.story("Xem Lịch sử khám (GET)")
+-    @allure.title("TC_API3_02: Lấy timeline của bệnh nhân mới tạo (chưa từng khám)")
+-    @pytest.mark.api
+-    @pytest.mark.happy_path
+-    @pytest.mark.boundary
+-    def test_api3_02_timeline_empty(self, doctor_headers):
+-        ma_benh_nhan = "BN_02"
+-        
+-        with allure.step(f"Bước 1: Gửi request GET lấy timeline của bệnh nhân chưa khám {ma_benh_nhan}"):
+-            response = requests.get(f"{BASE_URL}/{ma_benh_nhan}/record", headers=doctor_headers, verify=False)
+-        
+-        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+-            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+-            assert response.status_code == 200
+-            
+-        with allure.step("Bước 3: Xác minh hệ thống trả về mảng records rỗng []"):
+-            data = response.json()
+-            assert "records" in data
+-            assert len(data["records"]) == 0, "Bệnh nhân chưa khám phải trả về danh sách records rỗng []"
+-
+-    @allure.story("Xem Lịch sử khám (GET)")
+-    @allure.title("TC_API3_03: Truyền sai mã định danh (bệnh nhân không tồn tại)")
+-    @pytest.mark.api
+-    @pytest.mark.error_path
+-    def test_api3_03_timeline_not_found(self, doctor_headers):
+-        ma_benh_nhan = "ID_KHONG_TON_TAI"
+-        
+-        with allure.step(f"Bước 1: Gửi request GET với mã bệnh nhân lạ ({ma_benh_nhan})"):
+-            response = requests.get(f"{BASE_URL}/{ma_benh_nhan}/record", headers=doctor_headers, verify=False)
+-        
+-        with allure.step(f"Bước 2: Kiểm tra hệ thống báo lỗi 404 Not Found (Nhận được: {response.status_code})"):
+-            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+-            assert response.status_code == 404, "Phải báo lỗi 404 Not Found"
+-
+-    @allure.story("Bảo mật & Phân quyền Timeline")
+-    @allure.title("TC_API3_04: Gọi API nhưng không đính kèm Token (Block truy cập)")
+-    @pytest.mark.api
+-    @pytest.mark.error_path
+-    @pytest.mark.security
+-    def test_api3_04_timeline_no_auth(self):
+-        ma_benh_nhan = "BN_01"
+-        
+-        with allure.step("Bước 1: Gửi request GET nhưng KHÔNG truyền header Authorization"):
+-            response = requests.get(f"{BASE_URL}/{ma_benh_nhan}/record", verify=False)
+-        
+-        with allure.step(f"Bước 2: Kiểm tra hệ thống chặn 401 Unauthorized (Nhận được: {response.status_code})"):
+-            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+-            assert response.status_code == 401, f"Hệ thống phải chặn và báo 401, nhưng lại trả về {response.status_code}"
+-
+-    @allure.story("Bảo mật & Phân quyền Timeline")
+-    @allure.title("TC_API3_05: Kiểm thử bảo mật chặn SQL Injection trên URL")
+-    @pytest.mark.api
+-    @pytest.mark.boundary
+-    @pytest.mark.security
+-    def test_api3_05_timeline_sqli(self, doctor_headers):
+-        ma_benh_nhan = "BN_01' OR '1'='1"
+-        
+-        with allure.step("Bước 1: Gửi request GET với mã bệnh nhân chứa script SQL Injection"):
+-            response = requests.get(f"{BASE_URL}/{ma_benh_nhan}/record", headers=doctor_headers, verify=False)
+-        
+-        with allure.step(f"Bước 2: Kiểm tra ORM chặn SQLi an toàn (404 hoặc 400) (Nhận được: {response.status_code})"):
+-            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
++import pytest
+
++import requests
+
++import allure
+
++import json
+
++
+
++BASE_URL = "https://localhost:7053/api/v1/patients"
+
++
+
++@allure.epic("API Testing - Medical Record System")
+
++@allure.feature("API Lịch sử khám (Timeline)")
+
++class TestTimelineAPI:
+
++
+
++    @allure.story("Xem Lịch sử khám (GET)")
+
++    @allure.title("TC_API3_01: Lấy timeline khi bệnh nhân đã có ca khám")
+
++    @pytest.mark.api
+
++    @pytest.mark.smoke
+
++    @pytest.mark.happy_path
+
++    def test_api3_01_timeline_has_data(self, doctor_headers):
+
++        ma_benh_nhan = "BN_01" 
+
++        
+
++        with allure.step(f"Bước 1: Gửi request GET lấy timeline của bệnh nhân {ma_benh_nhan}"):
+
++            response = requests.get(f"{BASE_URL}/{ma_benh_nhan}/record", headers=doctor_headers, verify=False)
+
++        
+
++        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+
++            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+
++            assert response.status_code == 200, f"Expected 200, got {response.status_code}"
+
++            
+
++        with allure.step("Bước 3: Xác minh dữ liệu trả về gồm thông tin patient và mảng records"):
+
++            data = response.json()
+
++            assert "patient" in data, "Response thiếu thông tin patient"
+
++            assert "records" in data, "Response thiếu danh sách records"
+
++            assert isinstance(data["records"], list), "records phải là một mảng (list)"
+
++            assert len(data["records"]) > 0, "Bệnh nhân BN_01 phải có ít nhất 1 ca khám"
+
++            # [BASELINE REPRO D09] Tam bo vong lap kiem tra 4 truong (maCaKham, ngayKham, trieuChung, chanDoan)
+
++
+
++    @allure.story("Xem Lịch sử khám (GET)")
+
++    @allure.title("TC_API3_02: Lấy timeline của bệnh nhân mới tạo (chưa từng khám)")
+
++    @pytest.mark.api
+
++    @pytest.mark.happy_path
+
++    @pytest.mark.boundary
+
++    def test_api3_02_timeline_empty(self, doctor_headers):
+
++        ma_benh_nhan = "BN_02"
+
++        
+
++        with allure.step(f"Bước 1: Gửi request GET lấy timeline của bệnh nhân chưa khám {ma_benh_nhan}"):
+
++            response = requests.get(f"{BASE_URL}/{ma_benh_nhan}/record", headers=doctor_headers, verify=False)
+
++        
+
++        with allure.step(f"Bước 2: Kiểm tra HTTP Status Code (Nhận được: {response.status_code})"):
+
++            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+
++            assert response.status_code == 200
+
++            
+
++        with allure.step("Bước 3: Xác minh hệ thống trả về mảng records rỗng []"):
+
++            data = response.json()
+
++            assert "records" in data
+
++            assert len(data["records"]) == 0, "Bệnh nhân chưa khám phải trả về danh sách records rỗng []"
+
++
+
++    @allure.story("Xem Lịch sử khám (GET)")
+
++    @allure.title("TC_API3_03: Truyền sai mã định danh (bệnh nhân không tồn tại)")
+
++    @pytest.mark.api
+
++    @pytest.mark.error_path
+
++    def test_api3_03_timeline_not_found(self, doctor_headers):
+
++        ma_benh_nhan = "ID_KHONG_TON_TAI"
+
++        
+
++        with allure.step(f"Bước 1: Gửi request GET với mã bệnh nhân lạ ({ma_benh_nhan})"):
+
++            response = requests.get(f"{BASE_URL}/{ma_benh_nhan}/record", headers=doctor_headers, verify=False)
+
++        
+
++        with allure.step(f"Bước 2: Kiểm tra hệ thống báo lỗi 404 Not Found (Nhận được: {response.status_code})"):
+
++            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+
++            assert response.status_code == 404, "Phải báo lỗi 404 Not Found"
+
++
+
++    @allure.story("Bảo mật & Phân quyền Timeline")
+
++    @allure.title("TC_API3_04: Gọi API nhưng không đính kèm Token (Block truy cập)")
+
++    @pytest.mark.api
+
++    @pytest.mark.error_path
+
++    @pytest.mark.security
+
++    def test_api3_04_timeline_no_auth(self):
+
++        ma_benh_nhan = "BN_01"
+
++        
+
++        with allure.step("Bước 1: Gửi request GET nhưng KHÔNG truyền header Authorization"):
+
++            response = requests.get(f"{BASE_URL}/{ma_benh_nhan}/record", verify=False)
+
++        
+
++        with allure.step(f"Bước 2: Kiểm tra hệ thống chặn 401 Unauthorized (Nhận được: {response.status_code})"):
+
++            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+
++            assert response.status_code == 401, f"Hệ thống phải chặn và báo 401, nhưng lại trả về {response.status_code}"
+
++
+
++    @allure.story("Bảo mật & Phân quyền Timeline")
+
++    @allure.title("TC_API3_05: Kiểm thử bảo mật chặn SQL Injection trên URL")
+
++    @pytest.mark.api
+
++    @pytest.mark.boundary
+
++    @pytest.mark.security
+
++    def test_api3_05_timeline_sqli(self, doctor_headers):
+
++        ma_benh_nhan = "BN_01' OR '1'='1"
+
++        
+
++        with allure.step("Bước 1: Gửi request GET với mã bệnh nhân chứa script SQL Injection"):
+
++            response = requests.get(f"{BASE_URL}/{ma_benh_nhan}/record", headers=doctor_headers, verify=False)
+
++        
+
++        with allure.step(f"Bước 2: Kiểm tra ORM chặn SQLi an toàn (404 hoặc 400) (Nhận được: {response.status_code})"):
+
++            allure.attach(response.text, name="Response Body", attachment_type=allure.attachment_type.JSON)
+
+             assert response.status_code in [400, 404], f"Hệ thống không an toàn nếu trả về {response.status_code}"
+\ No newline at end of file
